@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="day">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f2eadb" id="themeColor">
+  <meta name="description" content="南京 4 天 3 晚双人旅行手册：倒计时、离线路线地图、票务住宿、逐日行程、待办与实用贴士。">
+  <title>金陵四日 · 南京旅行手册</title>
+  <script>
+    (() => {
+      try {
+        const hour = Number(new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Shanghai", hour: "2-digit", hourCycle: "h23" }).format(new Date()));
+        const isDay = hour >= 6 && hour < 18;
+        document.documentElement.dataset.theme = isDay ? "day" : "night";
+        document.getElementById("themeColor").setAttribute("content", isDay ? "#f2eadb" : "#0c1725");
+      } catch (_) {}
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --font-body: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-display: "STKaiti", "KaiTi", "Kaiti SC", "FangSong", "Songti SC", "Noto Serif CJK SC", serif;
+      --bg: #f2eadb;
+      --bg-deep: #e8dcc7;
+      --paper: #fffaf0;
+      --paper-2: #f8f0e2;
+      --paper-3: #eee2cf;
+      --ink: #1d2b2d;
+      --ink-soft: #39494a;
+      --muted: #66736f;
+      --line: rgba(29, 43, 45, .16);
+      --line-strong: rgba(29, 43, 45, .32);
+      --shadow: rgba(67, 48, 27, .13);
+      --offset: rgba(29, 43, 45, .12);
+      --accent: #c8493b;
+      --accent-ink: #fff9f1;
+      --teal: #25776f;
+      --blue: #2869db;
+      --red: #d24f43;
+      --ochre: #b87511;
+      --violet: #7654b4;
+      --d1: #2869db;
+      --d2: #d24f43;
+      --d3: #b87511;
+      --d4: #7654b4;
+      --good: #24734d;
+      --good-bg: #e3f2e8;
+      --warn: #8a5710;
+      --warn-bg: #fff0cc;
+      --danger: #a73731;
+      --danger-bg: #fde5df;
+      --info: #265da8;
+      --info-bg: #e5eefc;
+      --map-bg: #f7efdf;
+      --map-water: #b7d8d7;
+      --map-land: #d7c49f;
+      --map-grid: rgba(29, 43, 45, .10);
+      --focus-glow: rgba(209, 111, 80, .18);
+      --focus-glow-2: rgba(71, 137, 128, .14);
+      --dock: rgba(255, 250, 240, .88);
+    }
+
+    html[data-theme="night"] {
+      color-scheme: dark;
+      --bg: #0c1725;
+      --bg-deep: #0a1320;
+      --paper: #142337;
+      --paper-2: #192b42;
+      --paper-3: #20354e;
+      --ink: #f0f4ee;
+      --ink-soft: #d2ddd8;
+      --muted: #9fb2b7;
+      --line: rgba(229, 240, 236, .14);
+      --line-strong: rgba(229, 240, 236, .31);
+      --shadow: rgba(0, 0, 0, .32);
+      --offset: rgba(0, 0, 0, .25);
+      --accent: #ff7d69;
+      --accent-ink: #152234;
+      --teal: #65d3c7;
+      --blue: #72a9ff;
+      --red: #ff7c70;
+      --ochre: #efbd50;
+      --violet: #b89cff;
+      --d1: #72a9ff;
+      --d2: #ff7c70;
+      --d3: #efbd50;
+      --d4: #b89cff;
+      --good: #7ed6a7;
+      --good-bg: rgba(66, 150, 105, .18);
+      --warn: #f2c46a;
+      --warn-bg: rgba(202, 145, 44, .20);
+      --danger: #ff9388;
+      --danger-bg: rgba(214, 77, 63, .20);
+      --info: #91b9ff;
+      --info-bg: rgba(70, 119, 199, .20);
+      --map-bg: #16283d;
+      --map-water: #396b79;
+      --map-land: #59607a;
+      --map-grid: rgba(232, 241, 237, .09);
+      --focus-glow: rgba(255, 107, 85, .16);
+      --focus-glow-2: rgba(76, 190, 177, .14);
+      --dock: rgba(20, 35, 55, .90);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--bg); }
+    body {
+      margin: 0;
+      min-width: 300px;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 2%, var(--focus-glow), transparent 28rem),
+        radial-gradient(circle at 92% 8%, var(--focus-glow-2), transparent 25rem),
+        repeating-linear-gradient(105deg, transparent 0 9px, rgba(127, 105, 74, .025) 9px 10px),
+        var(--bg);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      transition: background-color .45s ease, color .45s ease;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: .32;
+      background-image:
+        repeating-linear-gradient(0deg, transparent 0 3px, rgba(74, 52, 26, .035) 3px 4px),
+        repeating-linear-gradient(90deg, transparent 0 7px, rgba(255, 255, 255, .035) 7px 8px);
+      mix-blend-mode: multiply;
+    }
+    html[data-theme="night"] body::before { mix-blend-mode: screen; opacity: .16; }
+    a { color: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; }
+    svg { display: block; }
+    .sr-only {
+      position: absolute !important;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0);
+      white-space: nowrap; border: 0;
+    }
+    .svg-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .icon { width: 1.1em; height: 1.1em; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .wrap { width: min(1120px, calc(100% - 32px)); margin-inline: auto; }
+    .skip-link {
+      position: fixed; left: 12px; top: -60px; z-index: 200;
+      padding: 10px 16px; border-radius: 10px; background: var(--ink); color: var(--paper);
+    }
+    .skip-link:focus { top: 12px; }
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+
+    .masthead {
+      display: flex; align-items: center; justify-content: space-between; gap: 18px;
+      padding: 22px 0 18px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .seal {
+      width: 42px; height: 42px; display: grid; place-items: center; flex: 0 0 auto;
+      color: var(--accent-ink); background: var(--accent);
+      border-radius: 9px 12px 8px 13px; transform: rotate(-3deg);
+      font-family: var(--font-display); font-size: 25px; font-weight: 800; line-height: 1;
+      box-shadow: 3px 4px 0 var(--offset);
+    }
+    .brand-copy strong { display: block; font-family: var(--font-display); font-size: 20px; line-height: 1.15; letter-spacing: .08em; }
+    .brand-copy span { display: block; color: var(--muted); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
+    .clock-pill {
+      display: flex; align-items: center; gap: 10px; flex: 0 1 auto;
+      padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px;
+      background: color-mix(in srgb, var(--paper) 75%, transparent);
+      color: var(--ink-soft); font-size: 12px; white-space: nowrap;
+    }
+    .clock-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 4px color-mix(in srgb, var(--teal) 18%, transparent); }
+    .theme-label { color: var(--muted); }
+
+    .hero { padding: 8px 0 30px; }
+    .focus-card {
+      position: relative; isolation: isolate; overflow: hidden;
+      display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(320px, .72fr); gap: clamp(24px, 4vw, 54px);
+      padding: clamp(24px, 4.8vw, 58px);
+      border: 1px solid var(--line-strong);
+      border-radius: 34px 24px 38px 26px;
+      background:
+        linear-gradient(135deg, color-mix(in srgb, var(--paper) 96%, var(--blue) 4%), var(--paper) 44%, color-mix(in srgb, var(--paper) 94%, var(--accent) 6%));
+      box-shadow: 0 24px 80px var(--shadow), 7px 8px 0 var(--offset);
+      transition: background-color .45s ease, border-color .45s ease, box-shadow .45s ease;
+    }
+    .focus-card::before {
+      content: ""; position: absolute; z-index: -1; width: 330px; height: 330px; right: -115px; top: -125px;
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); border-radius: 50%;
+      box-shadow: inset 0 0 0 18px transparent, inset 0 0 0 19px color-mix(in srgb, var(--accent) 16%, transparent), inset 0 0 0 42px transparent, inset 0 0 0 43px color-mix(in srgb, var(--accent) 12%, transparent);
+      transform: rotate(11deg);
+    }
+    .focus-card::after {
+      content: "宁"; position: absolute; z-index: -1; right: 28px; bottom: -36px;
+      font-family: var(--font-display); font-size: clamp(160px, 24vw, 280px); line-height: 1;
+      color: color-mix(in srgb, var(--ink) 5%, transparent); transform: rotate(-7deg);
+    }
+    .focus-main { min-width: 0; align-self: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; margin: 0 0 15px;
+      color: var(--accent); font-size: 12px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 22px; height: 2px; background: currentColor; border-radius: 2px; }
+    .focus-kicker { margin: 0 0 6px; color: var(--muted); font-size: 13px; letter-spacing: .08em; }
+    .focus-title {
+      margin: 0; max-width: 720px; font-family: var(--font-display); font-weight: 800;
+      font-size: clamp(35px, 5.6vw, 66px); line-height: 1.12; letter-spacing: .015em; text-wrap: balance;
+    }
+    .focus-sub { margin: 16px 0 0; max-width: 650px; color: var(--ink-soft); font-size: clamp(14px, 1.8vw, 17px); }
+    .focus-meta { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
+    .meta-chip {
+      display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 6px 11px;
+      border: 1px solid var(--line); border-radius: 999px; background: color-mix(in srgb, var(--bg) 46%, transparent);
+      color: var(--ink-soft); font-size: 12px;
+    }
+    .meta-chip.time-chip { color: var(--ink); font-weight: 700; }
+    .place-chip { text-decoration: none; transition: transform .18s ease, border-color .18s ease; }
+    .place-chip:hover { transform: translateY(-2px); border-color: var(--blue); color: var(--blue); }
+
+    .countdown-panel {
+      align-self: stretch; display: flex; flex-direction: column; justify-content: center;
+      padding: clamp(18px, 3vw, 28px); border: 1px solid var(--line-strong); border-radius: 24px 18px 26px 20px;
+      background: color-mix(in srgb, var(--paper-2) 86%, transparent); box-shadow: inset 0 0 0 5px color-mix(in srgb, var(--paper) 45%, transparent);
+    }
+    .countdown-label { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .12em; }
+    .countdown-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+    .count-cell { min-width: 0; padding: 12px 4px 10px; text-align: center; border: 1px solid var(--line); border-radius: 15px 11px 16px 12px; background: var(--paper); }
+    .count-num { display: block; font-family: var(--font-display); font-variant-numeric: tabular-nums; font-size: clamp(27px, 4.4vw, 46px); font-weight: 800; line-height: 1; color: var(--ink); }
+    .count-unit { display: block; margin-top: 7px; color: var(--muted); font-size: 10px; letter-spacing: .08em; }
+    .countdown-foot { display: flex; align-items: flex-start; gap: 8px; margin: 15px 0 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
+    .countdown-foot .icon { margin-top: 2px; color: var(--teal); }
+    .live-clock {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      margin-top: 24px; padding-top: 16px; border-top: 1px dashed var(--line-strong);
+      color: var(--muted); font-size: 12px;
+    }
+    .live-clock strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+    main { padding-bottom: 64px; }
+    .section { padding-top: clamp(66px, 9vw, 108px); scroll-margin-top: 18px; }
+    .section-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px 20px; align-items: start; margin-bottom: 28px; }
+    .section-no {
+      display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px;
+      border: 1px solid var(--line-strong); border-radius: 50% 46% 52% 44%; color: var(--accent);
+      font-family: var(--font-display); font-size: 18px; font-weight: 800; transform: rotate(-4deg);
+      background: color-mix(in srgb, var(--paper) 72%, transparent);
+    }
+    .section-title { margin: 0; font-family: var(--font-display); font-size: clamp(32px, 5vw, 52px); line-height: 1.12; letter-spacing: .02em; }
+    .section-lede { grid-column: 2; max-width: 760px; margin: 0; color: var(--muted); font-size: 15px; }
+    .section-lede strong { color: var(--ink-soft); }
+
+    .map-card, .paper-card {
+      position: relative; overflow: hidden; border: 1px solid var(--line-strong); border-radius: 28px 20px 32px 22px;
+      background: var(--paper); box-shadow: 6px 7px 0 var(--offset), 0 20px 50px var(--shadow);
+    }
+    .overview-map { padding: clamp(10px, 2.2vw, 22px); }
+    .overview-map svg { width: 100%; height: auto; border-radius: 20px 14px 24px 16px; }
+    .map-note { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 8px 2px; color: var(--muted); font-size: 12px; }
+    .route-legend { display: flex; flex-wrap: wrap; gap: 8px; }
+    .legend-btn {
+      display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 6px 11px;
+      border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer;
+      font-size: 12px; transition: transform .16s ease, background-color .16s ease, color .16s ease, border-color .16s ease;
+    }
+    .legend-btn:hover { transform: translateY(-2px); }
+    .legend-btn[aria-pressed="true"] { color: var(--ink); background: var(--paper-2); border-color: var(--line-strong); }
+    .legend-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--dot); box-shadow: 0 0 0 3px color-mix(in srgb, var(--dot) 16%, transparent); }
+    .route-svg .route { transition: opacity .25s ease, stroke-width .25s ease; }
+    .route-svg[data-focus="1"] .route:not(.r1),
+    .route-svg[data-focus="2"] .route:not(.r2),
+    .route-svg[data-focus="3"] .route:not(.r3),
+    .route-svg[data-focus="4"] .route:not(.r4) { opacity: .12; }
+    .route-svg[data-focus="1"] .route.r1,
+    .route-svg[data-focus="2"] .route.r2,
+    .route-svg[data-focus="3"] .route.r3,
+    .route-svg[data-focus="4"] .route.r4 { stroke-width: 7; }
+    .map-place { cursor: pointer; }
+    .map-place:hover circle { stroke-width: 4; }
+
+    .subhead { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 36px 0 14px; }
+    .subhead:first-of-type { margin-top: 0; }
+    .subhead h3 { margin: 0; font-family: var(--font-display); font-size: clamp(24px, 3.2vw, 34px); line-height: 1.2; }
+    .subhead p { margin: 0; color: var(--muted); font-size: 12px; }
+    .privacy-note {
+      display: flex; align-items: flex-start; gap: 10px; margin-bottom: 22px; padding: 12px 15px;
+      border: 1px dashed var(--line-strong); border-radius: 14px; color: var(--muted); font-size: 12px;
+      background: color-mix(in srgb, var(--paper-2) 60%, transparent);
+    }
+    .privacy-note .icon { margin-top: 2px; color: var(--teal); }
+    .booking-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .booking-card {
+      position: relative; overflow: hidden; padding: 21px;
+      border: 1px solid var(--line); border-radius: 22px 16px 24px 18px; background: var(--paper);
+      box-shadow: 3px 4px 0 var(--offset);
+    }
+    .booking-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--card-accent, var(--teal)); opacity: .9; }
+    .booking-card.wide { grid-column: 1 / -1; }
+    .booking-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .booking-kind { color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
+    .status {
+      display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto; padding: 4px 9px;
+      border-radius: 999px; font-size: 11px; font-weight: 800; line-height: 1.35;
+    }
+    .status.warn { color: var(--warn); background: var(--warn-bg); }
+    .status.danger { color: var(--danger); background: var(--danger-bg); }
+    .status.info { color: var(--info); background: var(--info-bg); }
+    .status.good { color: var(--good); background: var(--good-bg); }
+    .booking-card h4 { margin: 0; font-family: var(--font-display); font-size: clamp(24px, 3vw, 32px); line-height: 1.22; }
+    .route-line { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .route-arrow { color: var(--accent); font-weight: 900; }
+    .train-no { display: inline-flex; align-items: center; gap: 8px; margin-top: 7px; color: var(--muted); font-size: 12px; }
+    .train-no strong { color: var(--card-accent, var(--teal)); font-size: 15px; letter-spacing: .06em; }
+    .time-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 17px 0; }
+    .time-box { padding: 12px 13px; border: 1px solid var(--line); border-radius: 14px 10px 15px 11px; background: var(--paper-2); }
+    .time-box .date-label { display: block; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .05em; }
+    .time-box time { display: block; margin: 2px 0 0; font-family: var(--font-display); font-size: clamp(25px, 3.3vw, 36px); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; }
+    .time-box small { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; }
+    .facts { display: grid; gap: 8px; margin: 0; padding-top: 13px; border-top: 1px dashed var(--line-strong); }
+    .fact { display: grid; grid-template-columns: 68px minmax(0, 1fr); gap: 10px; font-size: 13px; }
+    .fact dt { color: var(--muted); }
+    .fact dd { margin: 0; color: var(--ink-soft); }
+    .fact dd strong { color: var(--ink); }
+    .route-break { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; margin: 15px 0; padding: 12px; border: 1px solid var(--line); border-radius: 15px; background: var(--paper-2); }
+    .route-break span { font-size: 12px; }
+    .route-break b { font-family: var(--font-display); font-size: 19px; }
+    .route-break small { display: block; margin-top: 2px; color: var(--muted); font-size: 9px; }
+    .route-break .break-tag { grid-column: 1 / -1; padding-top: 9px; border-top: 1px dashed var(--line); color: var(--warn); font-weight: 800; text-align: center; }
+    .callout {
+      display: flex; align-items: flex-start; gap: 10px; margin-top: 14px; padding: 11px 13px;
+      border-left: 3px solid var(--callout-c, var(--ochre)); border-radius: 4px 12px 12px 4px;
+      color: var(--ink-soft); background: color-mix(in srgb, var(--callout-c, var(--ochre)) 10%, var(--paper)); font-size: 12px;
+    }
+    .callout.danger { --callout-c: var(--red); }
+    .callout.good { --callout-c: var(--teal); }
+    .callout .icon { margin-top: 2px; color: var(--callout-c, var(--ochre)); }
+    .empty-card { padding: 22px; border: 1px dashed var(--line-strong); border-radius: 20px 14px 22px 16px; color: var(--muted); background: color-mix(in srgb, var(--paper-2) 58%, transparent); }
+    .empty-card strong { color: var(--ink-soft); }
+
+    .day-block { margin-top: 26px; scroll-margin-top: 16px; }
+    .day-card {
+      --day-c: var(--d1); overflow: hidden; border: 1px solid var(--line-strong); border-radius: 29px 21px 31px 23px;
+      background: var(--paper); box-shadow: 6px 7px 0 var(--offset), 0 20px 45px var(--shadow);
+    }
+    .day-card.d2 { --day-c: var(--d2); }
+    .day-card.d3 { --day-c: var(--d3); }
+    .day-card.d4 { --day-c: var(--d4); }
+    .day-head { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 24px clamp(18px, 3vw, 32px); background: linear-gradient(115deg, color-mix(in srgb, var(--day-c) 16%, var(--paper)), var(--paper) 64%); }
+    .day-head::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: linear-gradient(90deg, var(--day-c), transparent 78%); opacity: .8; }
+    .day-num { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50% 44% 52% 46%; background: var(--day-c); color: var(--paper); font-family: var(--font-display); font-size: 15px; font-weight: 800; line-height: 1.05; text-align: center; transform: rotate(-3deg); box-shadow: 3px 4px 0 var(--offset); }
+    html[data-theme="night"] .day-num { color: #102033; }
+    .day-head h3 { margin: 0; font-family: var(--font-display); font-size: clamp(26px, 4.1vw, 42px); line-height: 1.15; }
+    .day-head p { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
+    .day-date { text-align: right; }
+    .day-date strong { display: block; font-family: var(--font-display); font-size: 21px; line-height: 1.1; }
+    .day-date span { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; letter-spacing: .06em; }
+    .day-map { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--paper-2) 64%, transparent); }
+    .day-map summary {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 12px clamp(18px, 3vw, 32px);
+      cursor: pointer; list-style: none; color: var(--ink-soft); font-size: 13px; font-weight: 800; user-select: none;
+    }
+    .day-map summary::-webkit-details-marker { display: none; }
+    .summary-label { display: inline-flex; align-items: center; gap: 9px; }
+    .summary-label .icon { color: var(--day-c); }
+    .chev { width: 28px; height: 28px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; transition: transform .22s ease; }
+    .day-map[open] .chev { transform: rotate(180deg); }
+    .day-map-body { padding: 0 clamp(14px, 2.5vw, 28px) 22px; }
+    .day-map-body > svg { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 18px 13px 20px 14px; background: var(--map-bg); }
+    .map-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-top: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 9px 14px;
+      border: 1px solid var(--line-strong); border-radius: 13px 10px 14px 11px; background: var(--paper); color: var(--ink);
+      font-size: 12px; font-weight: 800; text-decoration: none; cursor: pointer; box-shadow: 2px 3px 0 var(--offset);
+      transition: transform .16s ease, box-shadow .16s ease, background-color .16s ease;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 2px 5px 0 var(--offset); }
+    .btn-primary { color: var(--accent-ink); background: var(--accent); border-color: color-mix(in srgb, var(--accent) 72%, var(--ink)); }
+    .btn-soft { background: var(--paper-2); }
+    .timeline { margin: 0; padding: 25px clamp(16px, 3vw, 32px) 9px; list-style: none; }
+    .schedule-row { display: grid; grid-template-columns: 76px 22px minmax(0, 1fr); gap: 10px; position: relative; padding-bottom: 25px; }
+    .schedule-row:last-child { padding-bottom: 16px; }
+    .time-col { padding-top: 1px; text-align: right; }
+    .time-col time { display: block; font-family: var(--font-display); font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.12; }
+    .time-col time span { display: block; color: var(--muted); font-size: 13px; }
+    .time-col small { display: block; margin-top: 4px; color: var(--muted); font-size: 9px; letter-spacing: .04em; }
+    .rail { position: relative; }
+    .rail::before { content: ""; position: absolute; left: 50%; top: 7px; width: 10px; height: 10px; border-radius: 50%; background: var(--paper); border: 3px solid var(--day-c); transform: translateX(-50%); z-index: 1; box-shadow: 0 0 0 3px var(--paper); }
+    .rail::after { content: ""; position: absolute; left: 50%; top: 21px; bottom: -27px; width: 1px; background: linear-gradient(var(--day-c), var(--line)); transform: translateX(-50%); opacity: .55; }
+    .schedule-row:last-child .rail::after { display: none; }
+    .schedule-row.anchor .rail::before { background: var(--day-c); box-shadow: 0 0 0 4px color-mix(in srgb, var(--day-c) 18%, transparent); }
+    .row-content { min-width: 0; padding-top: 0; }
+    .row-title { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 9px; }
+    .row-title h4 { margin: 0; font-size: clamp(16px, 2.4vw, 19px); line-height: 1.42; }
+    .tag { display: inline-flex; align-items: center; gap: 4px; padding: 3px 7px; border-radius: 6px; font-size: 10px; font-weight: 800; line-height: 1.35; white-space: nowrap; }
+    .tag.book { color: var(--warn); background: var(--warn-bg); }
+    .tag.anchor { color: var(--danger); background: var(--danger-bg); }
+    .tag.you { color: var(--info); background: var(--info-bg); }
+    .tag.him { color: var(--good); background: var(--good-bg); }
+    .tag.flex { color: var(--muted); background: color-mix(in srgb, var(--paper-3) 76%, transparent); }
+    .row-desc { margin: 5px 0 0; color: var(--ink-soft); font-size: 13px; }
+    .row-desc strong { color: var(--ink); }
+    .row-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 9px; }
+    .place {
+      display: inline-flex; align-items: center; gap: 5px; min-height: 30px; padding: 3px 8px;
+      border: 1px solid var(--line); border-radius: 999px; color: var(--ink-soft); background: var(--paper-2);
+      font-size: 11px; text-decoration: none; transition: transform .16s ease, color .16s ease, border-color .16s ease, background-color .16s ease;
+    }
+    .place .icon { color: var(--day-c, var(--teal)); }
+    .place:hover { color: var(--blue); border-color: var(--blue); transform: translateY(-1px); background: var(--paper); }
+    .transport-note { color: var(--muted); font-size: 11px; }
+    .mini-alert { display: flex; align-items: flex-start; gap: 7px; margin-top: 9px; padding: 8px 10px; border-radius: 10px 7px 11px 8px; color: var(--warn); background: var(--warn-bg); font-size: 11px; }
+    .mini-alert .icon { margin-top: 2px; }
+    .transfer-pill { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 6px 9px; border: 1px solid color-mix(in srgb, var(--warn) 38%, transparent); border-radius: 9px; color: var(--warn); background: var(--warn-bg); font-size: 11px; font-weight: 800; }
+
+    .todo-card { padding: clamp(8px, 2vw, 18px); }
+    .todo-list { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; counter-reset: todo; }
+    .todo-list li {
+      counter-increment: todo; display: grid; grid-template-columns: 43px minmax(0, 1fr); gap: 12px; align-items: start;
+      padding: 15px 16px; border: 1px solid var(--line); border-radius: 16px 11px 17px 12px; background: color-mix(in srgb, var(--paper-2) 55%, transparent);
+    }
+    .todo-list li::before {
+      content: counter(todo, decimal-leading-zero); grid-row: 1; color: var(--accent);
+      font-family: var(--font-display); font-size: 21px; font-weight: 800; line-height: 1.3;
+    }
+    .todo-copy { min-width: 0; }
+    .todo-copy strong { display: block; margin-bottom: 2px; color: var(--ink); font-size: 14px; }
+    .todo-copy p { margin: 0; color: var(--muted); font-size: 12px; }
+    .todo-copy p strong { display: inline; color: var(--ink-soft); font-size: inherit; }
+    .todo-flag { display: inline-block; margin-right: 6px; padding: 2px 6px; border-radius: 5px; font-size: 9px; font-weight: 800; vertical-align: 1px; }
+    .todo-flag.now { color: var(--danger); background: var(--danger-bg); }
+    .todo-flag.soon { color: var(--warn); background: var(--warn-bg); }
+    .todo-flag.prep { color: var(--info); background: var(--info-bg); }
+
+    .tips-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .tip-card { padding: 22px; border: 1px solid var(--line); border-radius: 22px 15px 24px 17px; background: var(--paper); box-shadow: 3px 4px 0 var(--offset); }
+    .tip-head { display: flex; align-items: center; gap: 11px; margin-bottom: 10px; }
+    .tip-icon { width: 38px; height: 38px; display: grid; place-items: center; flex: 0 0 auto; border-radius: 12px 9px 13px 10px; color: var(--tip-c, var(--teal)); background: color-mix(in srgb, var(--tip-c, var(--teal)) 13%, var(--paper)); }
+    .tip-card h3 { margin: 0; font-family: var(--font-display); font-size: 23px; line-height: 1.2; }
+    .tip-card p { margin: 0; color: var(--ink-soft); font-size: 13px; }
+    .tip-card p + p { margin-top: 8px; }
+    .tip-card strong { color: var(--ink); }
+    .tip-card ul { margin: 0; padding-left: 1.25em; color: var(--ink-soft); font-size: 13px; }
+    .tip-card li + li { margin-top: 6px; }
+
+    .footer { padding: 72px 0 30px; text-align: center; color: var(--muted); font-size: 11px; }
+    .footer-mark { width: 38px; height: 38px; display: grid; place-items: center; margin: 0 auto 10px; border: 1px solid var(--line-strong); border-radius: 50%; color: var(--accent); font-family: var(--font-display); font-size: 19px; }
+
+    .dock {
+      display: none; position: fixed; z-index: 100; left: 50%; bottom: max(10px, env(safe-area-inset-bottom)); transform: translateX(-50%);
+      width: min(calc(100% - 20px), 500px); padding: 6px; border: 1px solid var(--line-strong); border-radius: 999px;
+      background: var(--dock); box-shadow: 0 12px 38px var(--shadow); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    }
+    .dock a { flex: 1 1 0; min-width: 0; display: grid; place-items: center; min-height: 40px; border-radius: 999px; color: var(--muted); font-size: 11px; font-weight: 800; text-decoration: none; }
+    .dock a:active { background: var(--paper-2); color: var(--ink); }
+
+    @media (max-width: 850px) {
+      .focus-card { grid-template-columns: 1fr; }
+      .countdown-panel { max-width: none; }
+      .booking-grid { grid-template-columns: 1fr; }
+      .booking-card.wide { grid-column: auto; }
+    }
+
+    @media (max-width: 680px) {
+      body { font-size: 15px; padding-bottom: 72px; }
+      .wrap { width: min(calc(100% - 22px), 1120px); }
+      .masthead { padding: 14px 0 12px; }
+      .brand-copy span { display: none; }
+      .brand-copy strong { font-size: 18px; }
+      .clock-pill { padding: 7px 9px; font-size: 10px; gap: 7px; }
+      .theme-label { display: none; }
+      .focus-card { padding: 23px 18px 19px; border-radius: 27px 19px 29px 21px; gap: 21px; box-shadow: 0 17px 50px var(--shadow), 5px 6px 0 var(--offset); }
+      .focus-title { font-size: clamp(32px, 10vw, 46px); }
+      .focus-sub { font-size: 13px; }
+      .focus-meta { gap: 6px; }
+      .meta-chip { min-height: 31px; padding: 5px 9px; font-size: 10px; }
+      .countdown-panel { padding: 15px 10px 12px; border-radius: 19px 14px 21px 16px; }
+      .countdown-grid { gap: 5px; }
+      .count-cell { padding: 11px 2px 9px; }
+      .count-num { font-size: clamp(28px, 10vw, 40px); }
+      .live-clock { margin-top: 18px; padding-top: 12px; }
+      .section-head { grid-template-columns: 40px minmax(0, 1fr); gap: 13px; margin-bottom: 21px; }
+      .section-no { width: 40px; height: 40px; font-size: 15px; }
+      .section-lede { grid-column: 1 / -1; font-size: 13px; }
+      .overview-map { padding: 7px; border-radius: 22px 16px 24px 17px; }
+      .map-note { padding: 8px 4px 3px; }
+      .map-note > span { display: none; }
+      .legend-btn { min-height: 36px; padding: 5px 9px; font-size: 10px; }
+      .subhead { display: block; margin-top: 30px; }
+      .subhead p { margin-top: 3px; }
+      .booking-card { padding: 18px 16px 18px 19px; }
+      .time-box { padding: 11px 9px; }
+      .fact { grid-template-columns: 59px minmax(0, 1fr); font-size: 12px; }
+      .day-head { grid-template-columns: 49px minmax(0, 1fr); padding: 19px 16px; gap: 12px; }
+      .day-num { width: 49px; height: 49px; font-size: 12px; }
+      .day-date { grid-column: 2; text-align: left; display: flex; align-items: baseline; gap: 7px; }
+      .day-date strong { font-size: 15px; }
+      .day-date span { margin: 0; }
+      .map-actions { grid-template-columns: 1fr; }
+      .timeline { padding: 21px 13px 5px 8px; }
+      .schedule-row { grid-template-columns: 58px 16px minmax(0, 1fr); gap: 7px; padding-bottom: 23px; }
+      .time-col time { font-size: 17px; }
+      .time-col time span { font-size: 11px; }
+      .row-desc { font-size: 12px; }
+      .row-meta { gap: 5px; }
+      .place, .transport-note { font-size: 10px; }
+      .todo-list li { grid-template-columns: 34px minmax(0, 1fr); padding: 13px 12px; gap: 9px; }
+      .todo-list li::before { font-size: 18px; }
+      .tips-grid { grid-template-columns: 1fr; }
+      .dock { display: flex; }
+      .footer { padding-top: 54px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+
+    @media print {
+      body { background: #fff; color: #111; padding: 0; }
+      .dock, .map-actions, .route-legend, .skip-link { display: none !important; }
+      .wrap { width: 100%; }
+      .focus-card, .map-card, .booking-card, .day-card, .paper-card, .tip-card { box-shadow: none; break-inside: avoid; }
+      .day-map { display: block; }
+      .day-map-body { display: block; }
+      a { text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到行程正文</a>
+
+  <svg class="svg-sprite" aria-hidden="true">
+    <defs>
+      <filter id="rough" x="-8%" y="-8%" width="116%" height="116%">
+        <feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="12" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#2b241b" flood-opacity=".16"/>
+      </filter>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M14 7l5 5-5 5"/></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 5h5v5M10 14 19 5M19 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h3a3 3 0 0 0 3-3V9a3 3 0 0 1 3-3h-1M5 8l3-3 3 3"/></symbol>
+      <symbol id="i-train" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="15" rx="4"/><path d="M8 7h8M8 12h8M7 21l2-3M17 21l-2-3M9 18h6"/><circle cx="9" cy="14.5" r=".8" fill="currentColor" stroke="none"/><circle cx="15" cy="14.5" r=".8" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 18V7M3 15h18v3M21 15v-2a3 3 0 0 0-3-3h-7v5M6 10h.01"/></symbol>
+      <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6V7ZM14 5v3M14 11v2M14 16v3"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v2"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.8 19h18.4L12 3Z"/><path d="M12 9v4M12 16.5h.01"/></symbol>
+      <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4" r="1.5"/><path d="m10 8 3-1 2 4 3 1M12 8l-1 6 4 2 1 4M11 14l-3 5M5 11l3-2"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+      <symbol id="i-food" viewBox="0 0 24 24"><path d="M6 3v8M9 3v8M7.5 11v10M15 3v18M15 3c3 2 4 5 2 8"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M8 14h2M14 14h2M8 18h2"/></symbol>
+      <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="masthead">
+        <div class="brand" aria-label="金陵四日，南京旅行手册">
+          <span class="seal" aria-hidden="true">宁</span>
+          <span class="brand-copy"><strong>金陵四日</strong><span>Nanjing Field Notes</span></span>
+        </div>
+        <div class="clock-pill" aria-label="当前南京时间与自动配色">
+          <span class="clock-dot" aria-hidden="true"></span>
+          <span>南京 <strong id="njClockTop">--:--:--</strong></span>
+          <span class="theme-label" id="themeLabel">自动配色</span>
+        </div>
+      </div>
+
+      <section class="focus-card" aria-labelledby="focusTitle">
+        <div class="focus-main">
+          <p class="eyebrow">此刻关注 · Next up</p>
+          <p class="focus-kicker" id="focusKicker">下一项行程</p>
+          <h1 class="focus-title" id="focusTitle">正在读取行程时间…</h1>
+          <p class="focus-sub" id="focusSub">所有时间均按北京时间计算。</p>
+          <div class="focus-meta">
+            <span class="meta-chip time-chip"><svg class="icon"><use href="#i-clock"/></svg><span id="focusWhen">北京时间 UTC+8</span></span>
+            <a class="meta-chip place-chip" id="focusPlace" href="https://www.google.com/maps/search/?api=1&amp;query=南京南站" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-pin"/></svg><span>南京南站</span></a>
+          </div>
+        </div>
+        <div class="countdown-panel" aria-label="倒计时">
+          <div class="countdown-label"><span>距离下一项还有</span><span>Asia / Shanghai</span></div>
+          <div class="countdown-grid" id="countdown" aria-live="off">
+            <div class="count-cell"><span class="count-num" id="cdDays">00</span><span class="count-unit">天</span></div>
+            <div class="count-cell"><span class="count-num" id="cdHours">00</span><span class="count-unit">时</span></div>
+            <div class="count-cell"><span class="count-num" id="cdMinutes">00</span><span class="count-unit">分</span></div>
+            <div class="count-cell"><span class="count-num" id="cdSeconds">00</span><span class="count-unit">秒</span></div>
+          </div>
+          <p class="countdown-foot"><svg class="icon"><use href="#i-pin"/></svg><span id="countNote">时间戳固定为 UTC+08:00，在其他时区打开也会按南京时间计算。</span></p>
+        </div>
+        <div class="live-clock" style="grid-column:1/-1">
+          <span>南京此刻 · <strong id="njClockFull">--</strong> · 北京时间 UTC+8</span>
+          <span id="themeNow">自动切换昼夜配色</span>
+        </div>
+      </section>
+      <div class="sr-only" id="focusAnnounce" aria-live="polite"></div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section" id="overview">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-no" aria-hidden="true">01</span>
+          <h2 class="section-title">四天线，一城慢慢走</h2>
+          <p class="section-lede">两人，4 天 3 晚。Day 1 从南京南站汇合，Day 2 把下午留给老门东与汤山私汤，Day 3 沿东郊一线去仙鹤门、钟山再回城，Day 4 一早共同退房去南京南。地图为手绘示意图，路线与位置关系经过简化。</p>
+        </div>
+
+        <div class="map-card overview-map">
+          <svg class="route-svg" id="overviewMap" viewBox="0 0 760 600" role="img" aria-labelledby="mapTitle mapDesc" data-focus="all">
+            <title id="mapTitle">南京四日行程路线总览</title>
+            <desc id="mapDesc">按天用蓝、红、赭黄、紫四色标出路线，13 和 15 号晚住新街口或大行宫，14 号晚住汤山。</desc>
+            <rect x="0" y="0" width="760" height="600" rx="24" fill="var(--map-bg)"/>
+            <g opacity=".55" stroke="var(--map-grid)" stroke-width="1">
+              <path d="M40 150H720M40 250H720M40 350H720M40 450H720M40 550H720"/>
+              <path d="M110 45V565M230 45V565M350 45V565M470 45V565M590 45V565M710 45V565"/>
+            </g>
+            <g filter="url(#rough)">
+              <path d="M42 76C128 53 192 110 278 82S430 49 516 80s121 40 202 9v47c-72 26-120 17-194-4s-142 6-231 30S126 126 42 137Z" fill="var(--map-water)" opacity=".55"/>
+              <path d="M42 84C128 61 192 118 278 90S430 57 516 88s121 40 202 9" fill="none" stroke="var(--ink)" stroke-width="2" opacity=".32"/>
+              <path d="M42 130C126 119 165 119 240 144S410 151 492 112s150-15 226-19" fill="none" stroke="var(--ink)" stroke-width="2" opacity=".28"/>
+              <path d="M430 321c25-55 42-78 82-76 35 1 60 19 87 24 22 3 40 14 45 35-29 18-60 24-94 18-23 20-64 20-120-1Z" fill="var(--map-land)" opacity=".46"/>
+              <path d="M474 344c25-44 43-61 75-58 31 3 55 17 88 20" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 8" opacity=".34"/>
+              <path d="M328 469c21 20 65 27 105 12 25-9 46-9 71 4" fill="none" stroke="var(--map-water)" stroke-width="9" opacity=".62"/>
+              <path d="M330 469c21 20 65 27 105 12 25-9 46-9 71 4" fill="none" stroke="var(--ink)" stroke-width="2" opacity=".26"/>
+              <g fill="none" stroke="var(--ink)" stroke-width="1.5" opacity=".24">
+                <path d="M225 397c35-74 91-98 144-60 39 28 68 95 33 167"/>
+                <path d="M221 404c37-76 95-95 142-62 35 25 61 88 35 151"/>
+                <path d="M598 242c37 31 55 74 44 119M607 237c39 36 54 78 45 123"/>
+              </g>
+            </g>
+
+            <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)">
+              <path class="route r1" d="M355 535C337 500 279 447 260 365C268 338 303 321 345 318C358 350 347 403 360 440C371 458 385 468 395 475C395 450 366 431 330 405C302 386 276 382 260 365" stroke="var(--d1)" stroke-width="5"/>
+              <path class="route r2" d="M260 365C286 389 331 420 360 440C366 432 372 426 378 425C402 431 429 470 445 500C431 480 390 456 360 440C421 359 552 245 665 160" stroke="var(--d2)" stroke-width="5" stroke-dasharray="12 6 3 6"/>
+              <path class="route r3" d="M665 160C612 200 574 263 548 305C521 330 500 350 480 365C430 350 340 359 260 365" stroke="var(--d3)" stroke-width="5" stroke-dasharray="2 8"/>
+              <path class="route r4" d="M260 365C270 418 317 492 355 535" stroke="var(--d4)" stroke-width="5" stroke-dasharray="14 5"/>
+            </g>
+
+            <g font-family="var(--font-display)" fill="var(--ink)">
+              <text x="58" y="110" font-size="19" opacity=".62" letter-spacing="3">长江</text>
+              <text x="458" y="326" font-size="18" opacity=".54" letter-spacing="2">钟山</text>
+              <text x="442" y="475" font-size="15" opacity=".55" letter-spacing="1">秦淮河</text>
+            </g>
+
+            <g class="map-place">
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=南京南站" target="_blank" rel="noopener noreferrer">
+                <circle cx="355" cy="535" r="10" fill="var(--paper)" stroke="var(--d1)" stroke-width="3"/>
+                <text x="371" y="543" fill="var(--ink)" font-family="var(--font-body)" font-size="18" font-weight="800">南京南站</text>
+                <text x="371" y="562" fill="var(--muted)" font-family="var(--font-body)" font-size="12">两地抵达 · 各自返程</text>
+              </a>
+            </g>
+            <g class="map-place">
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=南京新街口地铁站" target="_blank" rel="noopener noreferrer">
+                <circle cx="260" cy="365" r="11" fill="var(--paper)" stroke="var(--d1)" stroke-width="3"/>
+                <circle cx="260" cy="365" r="4" fill="var(--d1)"/>
+                <text x="145" y="345" fill="var(--ink)" font-family="var(--font-body)" font-size="17" font-weight="800">新街口 / 大行宫</text>
+                <rect x="163" y="390" width="164" height="32" rx="12" fill="var(--paper)" stroke="var(--line-strong)"/>
+                <text x="245" y="411" text-anchor="middle" fill="var(--ink-soft)" font-family="var(--font-body)" font-size="13" font-weight="800">宿 13 / 15 · 市区</text>
+              </a>
+            </g>
+            <g class="map-place">
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=南京老门东" target="_blank" rel="noopener noreferrer">
+                <circle cx="360" cy="440" r="8" fill="var(--paper)" stroke="var(--d2)" stroke-width="3"/>
+                <text x="260" y="458" fill="var(--ink)" font-family="var(--font-body)" font-size="16" font-weight="800">老门东</text>
+              </a>
+            </g>
+            <g class="map-place">
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=南京夫子庙" target="_blank" rel="noopener noreferrer">
+                <circle cx="395" cy="475" r="7" fill="var(--paper)" stroke="var(--d1)" stroke-width="3"/>
+                <text x="408" y="481" fill="var(--ink)" font-family="var(--font-body)" font-size="15" font-weight="800">夫子庙</text>
+              </a>
+            </g>
+            <g class="map-place">
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=南京总统府" target="_blank" rel="noopener noreferrer">
+                <circle cx="345" cy="318" r="8" fill="var(--paper)" stroke="var(--d1)" stroke-width="3"/>
+                <text x="357" y="311" fill="var(--ink)" font-family="var(--font-body)" font-size="15" font-weight="800">总统府</text>
+              </a>
+            </g>
+            <g class="map-place">
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=南京玄武中等专业学校仙鹤门校区" target="_blank" rel="noopener noreferrer">
+                <circle cx="548" cy="305" r="8" fill="var(--paper)" stroke="var(--d3)" stroke-width="3"/>
+                <text x="558" y="291" fill="var(--ink)" font-family="var(--font-body)" font-size="15" font-weight="800">仙鹤门</text>
+                <text x="558" y="308" fill="var(--muted)" font-family="var(--font-body)" font-size="11">校门打卡</text>
+              </a>
+            </g>
+            <g class="map-place">
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=南京音乐台" target="_blank" rel="noopener noreferrer">
+                <circle cx="505" cy="365" r="8" fill="var(--paper)" stroke="var(--d3)" stroke-width="3"/>
+                <text x="420" y="388" fill="var(--ink)" font-family="var(--font-body)" font-size="15" font-weight="800">钟山风景区</text>
+              </a>
+            </g>
+            <g class="map-place">
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=南京汤山一品温泉酒店" target="_blank" rel="noopener noreferrer">
+                <circle cx="665" cy="160" r="11" fill="var(--paper)" stroke="var(--d2)" stroke-width="3"/>
+                <path d="M659 160c2-5 10-5 12 0-2 5-10 5-12 0Z" fill="var(--d2)"/>
+                <text x="574" y="137" fill="var(--ink)" font-family="var(--font-body)" font-size="17" font-weight="800">汤山温泉</text>
+                <rect x="584" y="178" width="133" height="31" rx="12" fill="var(--paper)" stroke="var(--line-strong)"/>
+                <text x="650.5" y="198" text-anchor="middle" fill="var(--ink-soft)" font-family="var(--font-body)" font-size="13" font-weight="800">宿 14 · 私汤夜泡</text>
+              </a>
+            </g>
+
+            <g transform="translate(690 500)" color="var(--ink)" opacity=".72" filter="url(#rough)">
+              <circle r="30" fill="none" stroke="currentColor" stroke-width="1.3"/>
+              <circle r="23" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 5"/>
+              <path d="M0-23 7 3 0-2-7 3Z" fill="var(--accent)" stroke="currentColor" stroke-width="1"/>
+              <text y="-35" text-anchor="middle" font-family="var(--font-display)" font-size="15" fill="var(--ink)">北</text>
+            </g>
+          </svg>
+          <div class="map-note">
+            <span>点图钉可打开 Google 地图；点下方色签可单独看某一天。</span>
+            <div class="route-legend" aria-label="路线筛选">
+              <button class="legend-btn" type="button" data-focus="all" aria-pressed="true" style="--dot:var(--ink)"><span class="legend-dot"></span>全部</button>
+              <button class="legend-btn" type="button" data-focus="1" aria-pressed="false" style="--dot:var(--d1)"><span class="legend-dot"></span>Day 1</button>
+              <button class="legend-btn" type="button" data-focus="2" aria-pressed="false" style="--dot:var(--d2)"><span class="legend-dot"></span>Day 2</button>
+              <button class="legend-btn" type="button" data-focus="3" aria-pressed="false" style="--dot:var(--d3)"><span class="legend-dot"></span>Day 3</button>
+              <button class="legend-btn" type="button" data-focus="4" aria-pressed="false" style="--dot:var(--d4)"><span class="legend-dot"></span>Day 4</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="bookings">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-no" aria-hidden="true">02</span>
+          <h2 class="section-title">票务与住宿</h2>
+          <p class="section-lede">这里按最终行程列出交通、住宿与预约点。每张卡都标出当前状态；<strong>确认号、证件号、房间号不会出现在公开页面</strong>。没有收到的酒店地址和电话不做猜测，确认预订后再补录。</p>
+        </div>
+
+        <div class="privacy-note">
+          <svg class="icon"><use href="#i-lock"/></svg>
+          <span>公开页只保留时间、地点与公开行程信息。机票当前为空；全程不含租车，市内以地铁和短途打车为主。</span>
+        </div>
+
+        <div class="subhead"><h3>城际交通</h3><p>均为北京时间 · UTC+8</p></div>
+        <div class="booking-grid">
+          <article class="booking-card" style="--card-accent:var(--d1)">
+            <div class="booking-top"><span class="booking-kind">高铁 · 去程 · 他</span><span class="status danger">待出票 · 仅剩 3 张</span></div>
+            <h4 class="route-line"><span>武汉</span><span class="route-arrow">→</span><span>南京南</span></h4>
+            <div class="train-no"><strong>G1554</strong><span>全程 2 小时 36 分</span></div>
+            <div class="time-grid">
+              <div class="time-box"><span class="date-label">1.13 周三 · 武汉发车</span><time>10:56</time><small>北京时间 UTC+8</small></div>
+              <div class="time-box"><span class="date-label">1.13 周三 · 南京南到达</span><time>13:32</time><small>北京时间 UTC+8</small></div>
+            </div>
+            <dl class="facts">
+              <div class="fact"><dt>票价</dt><dd><strong>优惠 ¥154</strong>（原价 ¥205）</dd></div>
+              <div class="fact"><dt>地点</dt><dd><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=南京南站" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-pin"/></svg>南京南站</a></dd></div>
+              <div class="fact"><dt>汇合</dt><dd>你目标 <strong>13:15–13:25</strong> 到达，在到达层汇合。</dd></div>
+            </dl>
+            <div class="callout danger"><svg class="icon"><use href="#i-alert"/></svg><span>票面显示仅剩 3 张，先下单锁票，再排其他弹性活动。</span></div>
+          </article>
+
+          <article class="booking-card" style="--card-accent:var(--d1)">
+            <div class="booking-top"><span class="booking-kind">铁路 · 去程 · 你</span><span class="status warn">待核对 12306</span></div>
+            <h4 class="route-line"><span>南昌</span><span class="route-arrow">→</span><span>南京南</span></h4>
+            <div class="train-no"><strong>车次待补</strong><span>把到达锁定在汇合窗口</span></div>
+            <div class="time-grid">
+              <div class="time-box"><span class="date-label">1.13 周三 · 建议到达</span><time>13:15</time><small>北京时间 UTC+8 · 目标下限</small></div>
+              <div class="time-box"><span class="date-label">1.13 周三 · 汇合硬点</span><time>13:32</time><small>北京时间 UTC+8 · 他到达</small></div>
+            </div>
+            <dl class="facts">
+              <div class="fact"><dt>到达窗口</dt><dd><strong>13:15–13:25</strong> 最稳妥，给换乘与出站留 7–17 分钟。</dd></div>
+              <div class="fact"><dt>票价</dt><dd>以 12306 订单为准；截图补充后更新车次和座位信息。</dd></div>
+              <div class="fact"><dt>地点</dt><dd><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=南京南站" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-pin"/></svg>南京南站到达层</a></dd></div>
+            </dl>
+          </article>
+
+          <article class="booking-card" style="--card-accent:var(--d4)">
+            <div class="booking-top"><span class="booking-kind">铁路 · 预约抢票 · 返程 · 你</span><span class="status info">预约 / 抢票中</span></div>
+            <h4 class="route-line"><span>南京南</span><span class="route-arrow">→</span><span>南昌西</span></h4>
+            <div class="train-no"><strong>T1469</strong><span>全程 3 小时 51 分</span></div>
+            <div class="time-grid">
+              <div class="time-box"><span class="date-label">1.16 周六 · 南京南发车</span><time>09:49</time><small>北京时间 UTC+8</small></div>
+              <div class="time-box"><span class="date-label">1.16 周六 · 南昌西到达</span><time>13:40</time><small>北京时间 UTC+8</small></div>
+            </div>
+            <dl class="facts">
+              <div class="fact"><dt>票价</dt><dd><strong>¥200</strong>（原 ¥267，已优惠 ¥67）</dd></div>
+              <div class="fact"><dt>状态</dt><dd>确认 12306 已排上预约/候补；兑现前保留备选。</dd></div>
+              <div class="fact"><dt>地点</dt><dd><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=南京南站" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-pin"/></svg>南京南站</a></dd></div>
+            </dl>
+            <div class="callout"><svg class="icon"><use href="#i-alert"/></svg><span>备选车次尽量不早于 08:30 发车，才能保留共同早餐、退房和一起去南京南的节奏。</span></div>
+          </article>
+
+          <article class="booking-card" style="--card-accent:var(--good)">
+            <div class="booking-top"><span class="booking-kind">铁路中转 · 返程 · 他</span><span class="status warn">暂未开售 · 先预约</span></div>
+            <h4 class="route-line"><span>南京南</span><span class="route-arrow">→</span><span>长沙南</span><span class="route-arrow">→</span><span>昆明南</span></h4>
+            <div class="train-no"><strong>两程 311 + 403</strong><span>全程 10 小时 54 分</span></div>
+            <div class="time-grid">
+              <div class="time-box"><span class="date-label">1.16 周六 · 南京南发车</span><time>10:39</time><small>北京时间 UTC+8 · 第一程</small></div>
+              <div class="time-box"><span class="date-label">1.16 周六 · 长沙南到达</span><time>14:33</time><small>北京时间 UTC+8 · 第一程</small></div>
+            </div>
+            <div class="route-break">
+              <span><b>14:33</b><small>北京时间 UTC+8</small>到达长沙南</span>
+              <strong>站内换乘 39 分钟</strong>
+              <span><b>15:12</b><small>北京时间 UTC+8</small>长沙南发车</span>
+              <span class="break-tag">不出站 · 跟“站内换乘”标识走</span>
+            </div>
+            <div class="time-grid">
+              <div class="time-box"><span class="date-label">1.16 周六 · 长沙南发车</span><time>15:12</time><small>北京时间 UTC+8 · 第二程</small></div>
+              <div class="time-box"><span class="date-label">1.16 周六 · 昆明南到达</span><time>21:33</time><small>北京时间 UTC+8 · 终点</small></div>
+            </div>
+            <dl class="facts">
+              <div class="fact"><dt>价格</dt><dd><strong>¥714 起</strong>（学生 / 预约价以开售页为准）</dd></div>
+              <div class="fact"><dt>地点</dt><dd><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=南京南站" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-pin"/></svg>南京南站</a> <a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=长沙南站" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-pin"/></svg>长沙南站</a> <a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=昆明南站" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-pin"/></svg>昆明南站</a></dd></div>
+            </dl>
+            <div class="callout"><svg class="icon"><use href="#i-alert"/></svg><span>39 分钟够用但不宽裕：下车直接走快捷换乘通道，不取报销凭证、不逛店；若前序列车晚点，第一时间找站台工作人员。</span></div>
+          </article>
+        </div>
+
+        <div class="subhead"><h3>住宿 · 3 晚</h3><p>房型与取消规则以最终订单为准</p></div>
+        <div class="booking-grid">
+          <article class="booking-card" style="--card-accent:var(--teal)">
+            <div class="booking-top"><span class="booking-kind">第 1 晚 · 市区</span><span class="status warn">待预订</span></div>
+            <h4>新街口 / 大行宫</h4>
+            <div class="time-grid">
+              <div class="time-box"><span class="date-label">1.13 周三</span><time>14:25</time><small>北京时间 UTC+8 · 到店放行李</small></div>
+              <div class="time-box"><span class="date-label">1.14 周四</span><time>09:00</time><small>北京时间 UTC+8 · 前往老门东</small></div>
+            </div>
+            <dl class="facts">
+              <div class="fact"><dt>位置</dt><dd>优先选地铁 1 号线新街口或 3 号线大行宫附近；16 号去南京南可直达。</dd></div>
+              <div class="fact"><dt>地址</dt><dd>预订后补录</dd></div>
+              <div class="fact"><dt>电话</dt><dd>预订后补录</dd></div>
+            </dl>
+          </article>
+
+          <article class="booking-card" style="--card-accent:var(--d2)">
+            <div class="booking-top"><span class="booking-kind">第 2 晚 · 汤山</span><span class="status danger">待预订 · 必锁项</span></div>
+            <h4>汤山一品温泉酒店</h4>
+            <div class="time-grid">
+              <div class="time-box"><span class="date-label">1.14 周四 · 预计入住</span><time>17:10</time><small>北京时间 UTC+8 · 以订单为准</small></div>
+              <div class="time-box"><span class="date-label">1.15 周五 · 预计退房</span><time>10:00</time><small>北京时间 UTC+8 · 早餐后退房</small></div>
+            </div>
+            <dl class="facts">
+              <div class="fact"><dt>参考套餐</dt><dd><strong>¥468 起</strong>：私汤大床 + 双早 + 双人露天温泉</dd></div>
+              <div class="fact"><dt>地址</dt><dd>预订后补录（地图按钮可按酒店名搜索）</dd></div>
+              <div class="fact"><dt>电话</dt><dd>预订后补录</dd></div>
+            </dl>
+            <div class="callout good"><svg class="icon"><use href="#i-pin"/></svg><span><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=南京汤山一品温泉酒店" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-pin"/></svg>在 Google 地图查看酒店</a></span></div>
+          </article>
+
+          <article class="booking-card" style="--card-accent:var(--d3)">
+            <div class="booking-top"><span class="booking-kind">第 3 晚 · 市区</span><span class="status warn">待预订</span></div>
+            <h4>新街口 / 大行宫</h4>
+            <div class="time-grid">
+              <div class="time-box"><span class="date-label">1.15 周五</span><time>15:45</time><small>北京时间 UTC+8 · 到店入住</small></div>
+              <div class="time-box"><span class="date-label">1.16 周六</span><time>08:20</time><small>北京时间 UTC+8 · 退房后出发</small></div>
+            </div>
+            <dl class="facts">
+              <div class="fact"><dt>位置</dt><dd>与第 1 晚优先选同一家或同一地铁口；确认 07:50 可吃早餐、寄存与退房效率。</dd></div>
+              <div class="fact"><dt>地址</dt><dd>预订后补录</dd></div>
+              <div class="fact"><dt>电话</dt><dd>预订后补录</dd></div>
+            </dl>
+          </article>
+        </div>
+
+        <div class="subhead"><h3>景点预约与门票</h3><p>周四 / 周五均为工作日，仍需实名预约</p></div>
+        <div class="booking-grid">
+          <article class="booking-card" style="--card-accent:var(--d1)">
+            <div class="booking-top"><span class="booking-kind">Day 1 · 可选景点</span><span class="status warn">待购票 / 预约</span></div>
+            <h4>南京总统府</h4>
+            <dl class="facts" style="padding-top:0;border-top:0">
+              <div class="fact"><dt>行程时间</dt><dd><strong>1.13 周三 15:30–16:45</strong>（北京时间 UTC+8）</dd></div>
+              <div class="fact"><dt>地址</dt><dd>南京市玄武区长江路 292 号</dd></div>
+              <div class="fact"><dt>核对</dt><dd>周一闭馆，周三正常开放；17:00 闭馆，最晚入场时间以官方当日公告为准。午餐拖延或疲劳时，直接放弃此站。</dd></div>
+              <div class="fact"><dt>入口</dt><dd><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=南京总统府" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-pin"/></svg>Google 地图导航</a></dd></div>
+            </dl>
+          </article>
+
+          <article class="booking-card" style="--card-accent:var(--d4)">
+            <div class="booking-top"><span class="booking-kind">Day 3 · 免费但必须预约</span><span class="status info">待实名预约</span></div>
+            <h4>中山陵</h4>
+            <dl class="facts" style="padding-top:0;border-top:0">
+              <div class="fact"><dt>行程时间</dt><dd><strong>1.15 周五 11:15–15:00</strong> 钟山半日内（北京时间 UTC+8）</dd></div>
+              <div class="fact"><dt>地址</dt><dd>南京市玄武区石象路 7 号 · 钟山风景区内</dd></div>
+              <div class="fact"><dt>核对</dt><dd>周一闭馆（法定节假日除外），周五正常开放；免费但需提前实名预约，按官方公众号放票时间抢约。</dd></div>
+              <div class="fact"><dt>备选</dt><dd>约不到就改走明孝陵 + 音乐台；带大件行李时优先精简路线。</dd></div>
+              <div class="fact"><dt>入口</dt><dd><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=南京中山陵" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-pin"/></svg>Google 地图导航</a></dd></div>
+            </dl>
+          </article>
+
+          <article class="booking-card" style="--card-accent:var(--d2)">
+            <div class="booking-top"><span class="booking-kind">Day 2 · 雨天备案</span><span class="status info">建议提前预约</span></div>
+            <h4>南京博物院 · 民国馆</h4>
+            <dl class="facts" style="padding-top:0;border-top:0">
+              <div class="fact"><dt>备用时间</dt><dd><strong>1.14 周四 09:00 后</strong> 替换老门东室外拍摄（北京时间 UTC+8）</dd></div>
+              <div class="fact"><dt>地址</dt><dd>南京市玄武区中山东路 321 号</dd></div>
+              <div class="fact"><dt>核对</dt><dd>周一闭馆，周四正常开放；免费实名预约，热门时段容易约满。即使晴天也先锁可退的预约，出发前看降雨再决定。</dd></div>
+              <div class="fact"><dt>入口</dt><dd><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=南京博物院" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-pin"/></svg>Google 地图导航</a></dd></div>
+            </dl>
+          </article>
+
+          <article class="empty-card">
+            <strong>机票与租车</strong><br>
+            本次为高铁出行，不含机票与租车。城际交通的起止时间已列入上方“城际交通”；到南京后以地铁为主，仅汤山、仙鹤门和携带行李的短段使用出租车或网约车。
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="itinerary">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-no" aria-hidden="true">03</span>
+          <h2 class="section-title">逐日行程</h2>
+          <p class="section-lede">每一天都可以展开路线小地图，并一键把当天主要停靠点送进 Google 地图。所有时间均为<strong>北京时间（UTC+8）</strong>；地点胶囊带下划线，点击即可导航。</p>
+        </div>
+
+        <div class="day-block" id="day1">
+          <article class="day-card d1">
+            <header class="day-head">
+              <div class="day-num">DAY<br>01</div>
+              <div><h3>13:32 汇合，住进金陵夜色</h3><p>南京南站 → 新街口 / 大行宫 → 总统府（可选）→ 老门东 → 夫子庙</p></div>
+              <div class="day-date"><strong>1 月 13 日</strong><span>周三 · 北京时间 UTC+8</span></div>
+            </header>
+            <details class="day-map">
+              <summary><span class="summary-label"><svg class="icon"><use href="#i-route"/></svg>展开 Day 1 路线地图</span><span class="chev"><svg class="icon"><use href="#i-chevron"/></svg></span></summary>
+              <div class="day-map-body">
+                <svg viewBox="0 0 720 220" role="img" aria-label="Day 1 路线示意：南京南站到新街口，再经总统府、老门东、夫子庙返回市区">
+                  <rect width="720" height="220" rx="18" fill="var(--map-bg)"/>
+                  <path d="M24 160C125 95 214 142 300 88s185-38 265 16 102 60 131 38" fill="none" stroke="var(--map-water)" stroke-width="14" opacity=".34"/>
+                  <path d="M55 180C78 135 130 135 164 107c60-49 131-25 157 11 21 29 17 52 73 45 48-6 93 7 138 27 40 18 80 4 122-22" fill="none" stroke="var(--d1)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)"/>
+                  <g font-family="var(--font-body)" font-weight="800" fill="var(--ink)">
+                    <g><circle cx="55" cy="180" r="8" fill="var(--paper)" stroke="var(--d1)" stroke-width="3"/><text x="72" y="188" font-size="16">南京南站</text><text x="72" y="205" font-size="10" fill="var(--muted)" font-weight="400">13:32 汇合 · 地铁 1 / 3 号线</text></g>
+                    <g><circle cx="164" cy="107" r="8" fill="var(--paper)" stroke="var(--d1)" stroke-width="3"/><text x="130" y="86" font-size="15">新街口 / 大行宫</text><text x="130" y="102" font-size="10" fill="var(--muted)" font-weight="400">先放行李</text></g>
+                    <g><circle cx="321" cy="118" r="8" fill="var(--paper)" stroke="var(--d1)" stroke-width="3"/><text x="335" y="113" font-size="15">总统府</text><text x="335" y="129" font-size="10" fill="var(--muted)" font-weight="400">15:30–16:45 · 可选</text></g>
+                    <g><circle cx="394" cy="163" r="8" fill="var(--paper)" stroke="var(--d1)" stroke-width="3"/><text x="409" y="158" font-size="15">老门东</text><text x="409" y="174" font-size="10" fill="var(--muted)" font-weight="400">18:00 晚餐</text></g>
+                    <g><circle cx="445" cy="185" r="7" fill="var(--paper)" stroke="var(--d1)" stroke-width="3"/><text x="460" y="201" font-size="15">夫子庙</text></g>
+                    <g><circle cx="560" cy="145" r="7" fill="var(--paper)" stroke="var(--d1)" stroke-width="3"/><text x="575" y="145" font-size="14">回市区</text><text x="575" y="161" font-size="10" fill="var(--muted)" font-weight="400">21:00 回酒店</text></g>
+                  </g>
+                  <g transform="translate(660 45)"><circle r="25" fill="none" stroke="var(--line-strong)"/><path d="M0-18 5 2-0-2-5 2Z" fill="var(--accent)"/><text y="-30" text-anchor="middle" fill="var(--muted)" font-size="10">北</text></g>
+                </svg>
+                <div class="map-actions">
+                  <a class="btn btn-primary" data-map-link="1" href="#" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-external"/></svg>打开当日路线</a>
+                  <a class="btn btn-soft" data-route-link="1" href="#" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-route"/></svg>全天多点导航</a>
+                </div>
+              </div>
+            </details>
+            <ol class="timeline">
+              <li class="schedule-row anchor"><div class="time-col"><time>13:32<span>–13:45</span></time><small>UTC+8</small></div><div class="rail"></div><div class="row-content"><div class="row-title"><h4>南京南站汇合</h4><span class="tag anchor">硬节点</span></div><p class="row-desc">他乘 <strong>G1554</strong> 于 13:32 到达；你的目标到达窗口为 13:15–13:25，在到达层会合。</p><div class="row-meta"><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=南京南站" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-pin"/></svg>南京南站</a><span class="transport-note">到达层 · 以现场出站口为准</span></div></div></li>
+              <li class="schedule-row"><div class="time-col"><time>13:45<span>–14:25</span></time><small>UTC+8</small></div><div class="rail"></div><div class="row-content"><div class="row-title"><h4>地铁去市区，酒店放行李</h4></div><p class="row-desc">按最终酒店选直达线：<strong>新街口走 1 号线，大行宫走 3 号线</strong>；出站后尽量选步行 5–8 分钟内的酒店。</p><div class="row-meta"><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=南京新街口地铁站" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-pin"/></svg>新街口</a><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=南京大行宫地铁站" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-pin"/></svg>大行宫</a></div></div></li>
+              <li class="schedule-row"><div class="time-col"><time>14:30<span>–15:20</span></time><small>UTC+8</small></div><div class="rail"></div><div class="row-content"><div class="row-title"><h4>午餐</h4></div><p class="row-desc">在酒店附近解决，控制在上菜快的店；如果超过 15:20 还没吃完，直接取消下一站。</p><div class="row-meta"><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=南京新街口" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-pin"/></svg>新街口周边</a></div></div></li>
+              <li class="schedule-row"><div class="time-col"><time>15:30<span>–16:45</span></time><small>UTC+8</small></div><div class="rail"></div><div class="row-content"><div class="row-title"><h4>总统府</h4><span class="tag book">需预约购票</span><span class="tag flex">可选</span></div><p class="row-desc">周三正常开放，17:00 闭馆；只留约 75 分钟。到达较晚或感到疲惫时，改成酒店休息。</p><div class="row-meta"><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=南京总统府" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-pin"/></svg>南京总统府</a><span class="transport-note">长江路 292 号</span></div></div></li>
+              <li class="schedule-row"><div class="time-col"><time>18:00<span>–19:30</span></time><small>UTC+8</small></div><div class="rail"></div><div class="row-content"><div class="row-title"><h4>老门东晚餐</h4></div><p class="row-desc">小郑酥烧饼、蒋有记锅贴、陆氏梅花糕。小吃可分着买，留一点胃口给后一家。</p><div class="row-meta"><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=南京老门东" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-pin"/></svg>老门东</a><span class="transport-note">周六周末排队更久，今天以吃与逛为主</span></div></div></li>
+              <li class="schedule-row"><div class="time-col"><time>19:30<span>–20:30</span></time><small>UTC+8</small></div><div class="rail"></div><div class="row-content"><div class="row-title"><h4>步行至夫子庙，看秦淮河夜景</h4></div><p class="row-desc">从老门东慢慢走过去，沿河拍照后回程；不额外塞游船，给第一天留体力。</p><div class="row-meta"><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=南京夫子庙" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-pin"/></svg>夫子庙 · 秦淮河</a></div></div></li>
+              <li class="schedule-row"><div class="time-col"><time>20:45<span>–21:20</span></time><small>UTC+8</small></div><div class="rail"></div><div class="row-content"><div class="row-title"><h4>回酒店，确认明日预约</h4><span class="tag book">睡前检查</span></div><p class="row-desc">再次核对 14 号妆造时间、南京博物院雨天票、汤山酒店订单与晚餐安排。</p><div class="row-meta"><span class="transport-note">地铁回新街口 / 大行宫；早些休息</span></div></div></li>
+            </ol>
+          </article>
+        </div>
+
+        <div class="day-block" id="day2">
+          <article class="day-card d2">
+            <header class="day-head">
+              <div class="day-num">DAY<br>02</div>
+              <div><h3>留洋大小姐，入夜住进汤山</h3><p>老门东妆造与拍照 → 书店 / 小西湖 → 汤山一品温泉酒店 → 私汤夜泡</p></div>
+              <div class="day-date"><strong>1 月 14 日</strong><span>周四 · 北京时间 UTC+8</span></div>
+            </header>
+            <details class="day-map">
+              <summary><span class="summary-label"><svg class="icon"><use href="#i-route"/></svg>展开 Day 2 路线地图</span><span class="chev"><svg class="icon"><use href="#i-chevron"/></svg></span></summary>
+              <div class="day-map-body">
+                <svg viewBox="0 0 720 220" role="img" aria-label="Day 2 路线示意：老门东妆造拍照，步行小西湖，回店取行李后打车去汤山酒店">
+                  <rect width="720" height="220" rx="18" fill="var(--map-bg)"/>
+                  <path d="M35 174c60-44 92-14 137-44 49-33 78-8 109-28 40-25 69-15 90 6 25 25 46 12 71-9 44-37 84-53 123-19 35 30 74 32 118 2" fill="none" stroke="var(--d2)" stroke-width="5" stroke-dasharray="12 6 3 6" stroke-linecap="round" filter="url(#rough)"/>
+                  <path d="M220 94c23-28 53-33 72-5M267 132c19 30 10 50-5 68" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="4 6"/>
+                  <g font-family="var(--font-body)" font-weight="800" fill="var(--ink)">
+                    <g><circle cx="52" cy="163" r="8" fill="var(--paper)" stroke="var(--d2)" stroke-width="3"/><text x="67" y="158" font-size="15">老门东</text><text x="67" y="175" font-size="10" fill="var(--muted)" font-weight="400">妆造 · 拍照 · 午餐</text></g>
+                    <g><circle cx="180" cy="125" r="8" fill="var(--paper)" stroke="var(--d2)" stroke-width="3"/><text x="145" y="107" font-size="14">先锋书店</text><text x="145" y="123" font-size="10" fill="var(--muted)" font-weight="400">13:00–13:45</text></g>
+                    <g><circle cx="288" cy="87" r="8" fill="var(--paper)" stroke="var(--d2)" stroke-width="3"/><text x="250" y="64" font-size="14">小西湖</text><text x="250" y="80" font-size="10" fill="var(--muted)" font-weight="400">13:55–14:50</text></g>
+                    <g><circle cx="219" cy="143" r="7" fill="var(--paper)" stroke="var(--d2)" stroke-width="3"/><text x="122" y="185" font-size="13">回店取行李</text><text x="110" y="202" font-size="10" fill="var(--muted)" font-weight="400">16:00–16:30</text></g>
+                    <g><circle cx="374" cy="159" r="7" fill="var(--paper)" stroke="var(--d2)" stroke-width="3"/><text x="390" y="154" font-size="13">16:30 打车</text><text x="390" y="171" font-size="10" fill="var(--muted)" font-weight="400">约 40 分钟</text></g>
+                    <g><circle cx="650" cy="68" r="10" fill="var(--paper)" stroke="var(--d2)" stroke-width="3"/><text x="532" y="42" font-size="16">汤山一品温泉酒店</text><text x="532" y="59" font-size="10" fill="var(--muted)" font-weight="400">17:10 入住 · 18:00 私汤夜泡</text></g>
+                  </g>
+                  <path d="M650 68c-4-10-20-10-24 0 4 10 20 10 24 0Z" fill="var(--d2)" transform="translate(0 0)"/>
+                </svg>
+                <div class="map-actions">
+                  <a class="btn btn-primary" data-map-link="2" href="#" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-external"/></svg>打开当日路线</a>
+                  <a class="btn btn-soft" data-route-link="2" href="#" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-route"/></svg>全天多点导航</a>
+                </div>
+              </div>
+            </details>
+            <ol class="timeline">
+              <li class="schedule-row anchor"><div class="time-col"><time>09:00<span>–10:30</span></time><small>UTC+8</small></div><div class="rail"></div><div class="row-content"><div class="row-title"><h4>老门东做「留洋大小姐」妆造</h4><span class="tag book">提前 1–2 天预约</span></div><p class="row-desc">遇美人（参考纯妆造 ¥199 / 含摄影 ¥299）或春风十里，以实际预约店为准。先问清：09:00 能否准时开始、含不包含发型与服装、几点必须回店。</p><div class="row-meta"><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=南京老门东" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-pin"/></svg>老门东 · 妆造店以预约为准</a></div></div></li>
+              <li class="schedule-row"><div class="time-col"><time>10:30<span>–12:00</span></time><small>UTC+8</small></div><div class="rail"></div><div class="row-content"><div class="row-title"><h4>老门东主巷与支巷拍照</h4></div><p class="row-desc">青砖巷、灯笼、黄包车都集中在店附近；先在近处拍完主场景，不为了一个机位走远。</p><div class="row-meta"><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=南京老门东" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-pin"/></svg>老门东主巷</a></div></div></li>
+              <li class="schedule-row"><div class="time-col"><time>12:00<span>–13:00</span></time><small>UTC+8</small></div><div class="rail"></div><div class="row-content"><div class="row-title"><h4>午餐 · 不换装</h4><span class="tag flex">注意衣物</span></div><p class="row-desc">选汤水少、动作小的店；深色或易沾汤水的食物离浅色服装远一点，随身带纸巾。</p><div class="row-meta"><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=南京老门东" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-pin"/></svg>老门东餐饮区</a></div></div></li>
+              <li class="schedule-row"><div class="time-col"><time>13:00<span>–13:45</span></time><small>UTC+8</small></div><div class="rail"></div><div class="row-content"><div class="row-title"><h4>先锋书店 · 老门东骏惠书屋</h4></div><p class="row-desc">从主巷步行约 3 分钟，室内暖身，拍木构与书架；停留 35–40 分钟足够。</p><div class="row-meta"><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=南京先锋书店老门东骏惠书屋" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-pin"/></svg>骏惠书屋</a></div></div></li>
+              <li class="schedule-row"><div class="time-col"><time>13:55<span>–14:50</span></time><small>UTC+8</small></div><div class="rail"></div><div class="row-content"><div class="row-title"><h4>小西湖街区</h4></div><p class="row-desc">步行约 8–10 分钟，白墙洋房适合收尾。14:50 无论拍到哪一张，都开始往妆造店方向回。</p><div class="row-meta"><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=南京小西湖" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-pin"/></svg>小西湖街区</a></div></div></li>
+              <li class="schedule-row"><div class="time-col"><time>14:50<span>–16:00</span></time><small>UTC+8</small></div><div class="rail"></div><div class="row-content"><div class="row-title"><h4>回老门东方向，咖啡与休整</h4><span class="tag flex">弹性</span></div><p class="row-desc">这段用于慢慢走回妆造店、取暖和整理照片。<strong>默认不去 1865 创意园</strong>：它需要额外打车往返，会挤压 16:00 的回店收尾。</p><div class="row-meta"><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=南京老门东" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-pin"/></svg>回到老门东</a><span class="transport-note">只有放弃小西湖时，才把 1865 作为替代</span></div></div></li>
+              <li class="schedule-row"><div class="time-col"><time>16:00<span>–16:30</span></time><small>UTC+8</small></div><div class="rail"></div><div class="row-content"><div class="row-title"><h4>回妆造店取行李、卸妆整理</h4></div><p class="row-desc">提前 10 分钟到店；需要换回厚外套、挪出行李和确认打车定位。</p><div class="row-meta"><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=南京老门东" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-pin"/></svg>妆造店</a></div></div></li>
+              <li class="schedule-row anchor"><div class="time-col"><time>16:30<span>–17:10</span></time><small>UTC+8</small></div><div class="rail"></div><div class="row-content"><div class="row-title"><h4>打车去汤山一品温泉酒店</h4><span class="tag anchor">私汤必锁项</span></div><p class="row-desc">约 40 分钟；周四傍晚为晚高峰前段，直接把定位发给司机，行李放后备厢。</p><div class="row-meta"><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=南京汤山一品温泉酒店" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-pin"/></svg>汤山一品温泉酒店</a></div></div></li>
+              <li class="schedule-row"><div class="time-col"><time>17:10<span>–18:00</span></time><small>UTC+8</small></div><div class="rail"></div><div class="row-content"><div class="row-title"><h4>入住、换衣，确认晚餐</h4></div><p class="row-desc">入住时先问清：私汤放水方式、双人露天温泉开放时段、晚餐最晚点单时间。夜泡后附近选择可能变少，提前订好。</p><div class="row-meta"><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=南京汤山一品温泉酒店" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-pin"/></svg>酒店前台</a></div></div></li>
+              <li class="schedule-row anchor"><div class="time-col"><time>18:00<span>–20:00</span></time><small>UTC+8</small></div><div class="rail"></div><div class="row-content"><div class="row-title"><h4>房间私汤夜泡</h4><span class="tag anchor">核心项目</span></div><p class="row-desc">风雨无阻。每次浸泡 15–20 分钟就起身补水，别空腹或酒后长时间泡；手机放在干燥处。</p><div class="row-meta"><span class="transport-note">私汤入户 · 防水袋、补水与拖鞋提前放好</span></div></div></li>
+              <li class="schedule-row"><div class="time-col"><time>20:00<span>–21:00</span></time><small>UTC+8</small></div><div class="rail"></div><div class="row-content"><div class="row-title"><h4>晚餐</h4><span class="tag flex">原行程空档已补</span></div><p class="row-desc">在酒店餐厅或周边营业到较晚的店解决；若周边选择少，入住时就预约好餐或提前点外卖，避免泡完再找。</p><div class="row-meta"><span class="transport-note">具体餐厅在预订酒店后确认</span></div></div></li>
+              <li class="schedule-row"><div class="time-col"><time>21:00<span>后</span></time><small>UTC+8</small></div><div class="rail"></div><div class="row-content"><div class="row-title"><h4>酒店休息</h4></div><p class="row-desc">把第二天要穿的衣服和行李收好，早餐时间与 10:00 退房再确认一次。</p></div></li>
+            </ol>
+          </article>
+        </div>
+
+        <div class="day-block" id="day3">
+          <article class="day-card d3">
+            <header class="day-head">
+              <div class="day-num">DAY<br>03</div>
+              <div><h3>汤山一路向东郊，钟山再回城</h3><p>汤山退房 → 仙鹤门校门打卡 → 地铁 2 号线进钟山 → 回新街口 / 大行宫</p></div>
+              <div class="day-date"><strong>1 月 15 日</strong><span>周五 · 北京时间 UTC+8</span></div>
+            </header>
+            <details class="day-map">
+              <summary><span class="summary-label"><svg class="icon"><use href="#i-route"/></svg>展开 Day 3 路线地图</span><span class="chev"><svg class="icon"><use href="#i-chevron"/></svg></span></summary>
+              <div class="day-map-body">
+                <svg viewBox="0 0 720 220" role="img" aria-label="Day 3 路线示意：汤山到仙鹤门，再乘地铁 2 号线到钟山，最后回市区酒店">
+                  <rect width="720" height="220" rx="18" fill="var(--map-bg)"/>
+                  <path d="M45 150C90 80 150 84 203 107c55 24 88-35 143-42 52-7 97 38 144 26 55-14 90-32 151 13 31 23 39 20 51 13" fill="none" stroke="var(--d3)" stroke-width="5" stroke-dasharray="2 8" stroke-linecap="round" filter="url(#rough)"/>
+                  <path d="M430 129c-8-28 12-52 45-55 37-4 65 20 66 55" fill="none" stroke="var(--map-land)" stroke-width="10" opacity=".5"/>
+                  <g font-family="var(--font-body)" font-weight="800" fill="var(--ink)">
+                    <g><circle cx="45" cy="150" r="9" fill="var(--paper)" stroke="var(--d3)" stroke-width="3"/><text x="58" y="143" font-size="15">汤山酒店</text><text x="58" y="160" font-size="10" fill="var(--muted)" font-weight="400">10:00 打车出发</text></g>
+                    <g><circle cx="203" cy="107" r="9" fill="var(--paper)" stroke="var(--d3)" stroke-width="3"/><text x="172" y="82" font-size="15">仙鹤门</text><text x="150" y="133" font-size="10" fill="var(--muted)" font-weight="400">10:30–10:50 · 校门外围打卡</text></g>
+                    <g><circle cx="448" cy="91" r="8" fill="var(--paper)" stroke="var(--d3)" stroke-width="3"/><text x="415" y="58" font-size="15">钟山风景区</text><text x="392" y="75" font-size="10" fill="var(--muted)" font-weight="400">地铁 2 号线 · 11:15–15:00</text></g>
+                    <g><circle cx="611" cy="151" r="8" fill="var(--paper)" stroke="var(--d3)" stroke-width="3"/><text x="555" y="180" font-size="15">市区酒店</text><text x="532" y="197" font-size="10" fill="var(--muted)" font-weight="400">15:45 入住</text></g>
+                  </g>
+                </svg>
+                <div class="map-actions">
+                  <a class="btn btn-primary" data-map-link="3" href="#" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-external"/></svg>打开当日路线</a>
+                  <a class="btn btn-soft" data-route-link="3" href="#" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-route"/></svg>全天多点导航</a>
+                </div>
+              </div>
+            </details>
+            <ol class="timeline">
+              <li class="schedule-row"><div class="time-col"><time>09:30<span>–10:00</span></time><small>UTC+8</small></div><div class="rail"></div><div class="row-content"><div class="row-title"><h4>酒店早餐、退房</h4></div><p class="row-desc">行李随身带。出门前确认水杯、充电线与浴衣没有落在房间；公开页不记录房号。</p><div class="row-meta"><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=南京汤山一品温泉酒店" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-pin"/></svg>汤山一品温泉酒店</a></div></div></li>
+              <li class="schedule-row"><div class="time-col"><time>10:00<span>–10:30</span></time><small>UTC+8</small></div><div class="rail"></div><div class="row-content"><div class="row-title"><h4>打车：汤山 → 仙鹤门</h4></div><p class="row-desc">约 25–30 分钟，直接定位学校门口，避免在“仙鹤门”宽泛地名处下车。</p><div class="row-meta"><span class="transport-note">两人两件行李 · 后备厢提前确认</span></div></div></li>
+              <li class="schedule-row anchor"><div class="time-col"><time>10:30<span>–10:50</span></time><small>UTC+8</small></div><div class="rail"></div><div class="row-content"><div class="row-title"><h4>玄武中专仙鹤门校区门口打卡</h4><span class="tag anchor">只在校门外</span></div><p class="row-desc">文枢西路 99 号，仙鹤门站 1 号口步行约 170 米。只在校园外围拍 20 分钟，不进校、不影响通行。</p><div class="row-meta"><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=南京玄武中等专业学校仙鹤门校区" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-pin"/></svg>仙鹤门校区门口</a><span class="transport-note">文枢西路 99 号</span></div></div></li>
+              <li class="schedule-row"><div class="time-col"><time>10:50<span>–11:15</span></time><small>UTC+8</small></div><div class="rail"></div><div class="row-content"><div class="row-title"><h4>仙鹤门站乘地铁 2 号线去钟山</h4></div><p class="row-desc">往苜蓿园 / 下马坊方向。20 分钟含进站、候车略紧，多留 5 分钟；携带行李时优先确认目的站寄存。</p><div class="row-meta"><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=南京仙鹤门地铁站" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-pin"/></svg>仙鹤门站</a><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=南京苜蓿园地铁站" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-pin"/></svg>苜蓿园站</a></div></div></li>
+              <li class="schedule-row anchor"><div class="time-col"><time>11:15<span>–15:00</span></time><small>UTC+8</small></div><div class="rail"></div><div class="row-content"><div class="row-title"><h4>钟山半日</h4><span class="tag book">中山陵需预约</span></div><p class="row-desc">两条线二选一：<strong>A. 明孝陵 + 音乐台</strong>；<strong>B. 中山陵 + 音乐台</strong>。周五正常开放，中山陵免费但需实名预约；景区内交通、排队与步行都计入这 3 小时 45 分。</p><div class="row-meta"><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=南京明孝陵" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-pin"/></svg>明孝陵</a><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=南京中山陵" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-pin"/></svg>中山陵</a><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=南京音乐台" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-pin"/></svg>音乐台</a></div><div class="mini-alert"><svg class="icon"><use href="#i-walk"/></svg><span>带着两件大行李走完钟山会明显吃力：先在苜蓿园 / 下马坊站或游客中心确认寄存；没有寄存位就只选“明孝陵石象路 + 音乐台”的轻路线。</span></div></div></li>
+              <li class="schedule-row"><div class="time-col"><time>15:00<span>–15:45</span></time><small>UTC+8</small></div><div class="rail"></div><div class="row-content"><div class="row-title"><h4>地铁 2 号线回新街口 / 大行宫</h4></div><p class="row-desc">15:00 到站台，给步行、进站与候车留足时间；若还在山上，宁可少看一处，也别拖过 15:10。</p><div class="row-meta"><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=南京新街口地铁站" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-pin"/></svg>新街口 / 大行宫</a></div></div></li>
+              <li class="schedule-row"><div class="time-col"><time>15:45<span>–16:15</span></time><small>UTC+8</small></div><div class="rail"></div><div class="row-content"><div class="row-title"><h4>市区酒店入住、放行李</h4></div><p class="row-desc">入住后休息 30–40 分钟，把明天的车票、闹钟和退房物品集中放好。</p><div class="row-meta"><span class="transport-note">优先选可以快速办理入住的酒店</span></div></div></li>
+              <li class="schedule-row"><div class="time-col"><time>17:00<span>–19:00</span></time><small>UTC+8</small></div><div class="rail"></div><div class="row-content"><div class="row-title"><h4>科巷 / 新街口晚餐</h4></div><p class="row-desc">轻松收尾，不再跨区赶景点。周五晚热门店排队更久，选一家不用久等的店即可。</p><div class="row-meta"><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=南京科巷" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-pin"/></svg>科巷</a><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=南京新街口" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-pin"/></svg>新街口</a></div></div></li>
+              <li class="schedule-row"><div class="time-col"><time>20:30<span>前</span></time><small>UTC+8</small></div><div class="rail"></div><div class="row-content"><div class="row-title"><h4>回酒店，准备次日早退房</h4><span class="tag book">明早 08:20 出发</span></div><p class="row-desc">收拾行李、给手机和充电宝充电；确认 T1469、他的两程票与南京南站进站口信息。</p></div></li>
+            </ol>
+          </article>
+        </div>
+
+        <div class="day-block" id="day4">
+          <article class="day-card d4">
+            <header class="day-head">
+              <div class="day-num">DAY<br>04</div>
+              <div><h3>一起退房去南京南，分头返程</h3><p>市区酒店 → 南京南站：你 09:49 回南昌西；他 10:39 起程，经长沙南回昆明南</p></div>
+              <div class="day-date"><strong>1 月 16 日</strong><span>周六 · 北京时间 UTC+8</span></div>
+            </header>
+            <details class="day-map">
+              <summary><span class="summary-label"><svg class="icon"><use href="#i-route"/></svg>展开 Day 4 路线地图</span><span class="chev"><svg class="icon"><use href="#i-chevron"/></svg></span></summary>
+              <div class="day-map-body">
+                <svg viewBox="0 0 720 220" role="img" aria-label="Day 4 路线示意：市区酒店共同乘地铁到南京南站，随后分别前往南昌西和经长沙南到昆明南">
+                  <rect width="720" height="220" rx="18" fill="var(--map-bg)"/>
+                  <path d="M60 88C115 80 144 116 201 133c55 17 89-32 149-18 32 8 51 34 87 33" fill="none" stroke="var(--d4)" stroke-width="5" stroke-dasharray="14 5" stroke-linecap="round" filter="url(#rough)"/>
+                  <path d="M437 148c54 36 100 10 144-19" fill="none" stroke="var(--blue)" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M437 148c84-79 159-80 233-35" fill="none" stroke="var(--good)" stroke-width="4" stroke-dasharray="8 6" stroke-linecap="round"/>
+                  <g font-family="var(--font-body)" font-weight="800" fill="var(--ink)">
+                    <g><circle cx="60" cy="88" r="9" fill="var(--paper)" stroke="var(--d4)" stroke-width="3"/><text x="42" y="62" font-size="15">市区酒店</text><text x="22" y="112" font-size="10" fill="var(--muted)" font-weight="400">08:20 退房出发</text></g>
+                    <g><circle cx="437" cy="148" r="11" fill="var(--paper)" stroke="var(--d4)" stroke-width="3"/><text x="360" y="174" font-size="16">南京南站</text><text x="334" y="191" font-size="10" fill="var(--muted)" font-weight="400">09:00 前进站安检</text></g>
+                    <g><circle cx="606" cy="120" r="8" fill="var(--paper)" stroke="var(--blue)" stroke-width="3"/><text x="573" y="149" font-size="14" fill="var(--blue)">你 · 南昌西</text><text x="582" y="165" font-size="10" fill="var(--muted)" font-weight="400">T1469 · 09:49</text></g>
+                    <g><circle cx="643" cy="88" r="8" fill="var(--paper)" stroke="var(--good)" stroke-width="3"/><text x="557" y="47" font-size="14" fill="var(--good)">他 · 长沙南中转</text><text x="553" y="63" font-size="10" fill="var(--muted)" font-weight="400">10:39 发车 · 39 分钟换乘</text></g>
+                  </g>
+                </svg>
+                <div class="map-actions">
+                  <a class="btn btn-primary" data-map-link="4" href="#" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-external"/></svg>打开当日路线</a>
+                  <a class="btn btn-soft" data-route-link="4" href="#" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-route"/></svg>全天多点导航</a>
+                </div>
+              </div>
+            </details>
+            <ol class="timeline">
+              <li class="schedule-row"><div class="time-col"><time>07:50<span>–08:20</span></time><small>UTC+8</small></div><div class="rail"></div><div class="row-content"><div class="row-title"><h4>酒店早餐、共同退房</h4></div><p class="row-desc">确认早餐 07:50 已开；退房时只带随身物，发票与押金退回当场核对。</p></div></li>
+              <li class="schedule-row"><div class="time-col"><time>08:20<span>–08:55</span></time><small>UTC+8</small></div><div class="rail"></div><div class="row-content"><div class="row-title"><h4>地铁 1 号线 / 3 号线直达南京南站</h4></div><p class="row-desc">新街口乘 1 号线，大行宫乘 3 号线，均可直达；08:20 出酒店门，给进站安检留 35 分钟。</p><div class="row-meta"><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=南京南站" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-pin"/></svg>南京南站</a></div></div></li>
+              <li class="schedule-row anchor"><div class="time-col"><time>08:55<span>–09:35</span></time><small>UTC+8</small></div><div class="rail"></div><div class="row-content"><div class="row-title"><h4>进站安检，候车</h4><span class="tag anchor">09:00 前到站</span></div><p class="row-desc">两人一起进站；看清各自检票口后再分开，先送你去 T1469 候车区更稳妥。</p><div class="row-meta"><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=南京南站" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-pin"/></svg>南京南站出发层</a></div></div></li>
+              <li class="schedule-row anchor"><div class="time-col"><time>09:49<span>–13:40</span></time><small>UTC+8</small></div><div class="rail"></div><div class="row-content"><div class="row-title"><h4>你乘 T1469：南京南 → 南昌西</h4><span class="tag you">你</span><span class="tag book">预约 / 抢票中</span></div><p class="row-desc">09:49 发车，13:40 到南昌西；兑现后核对检票口与车厢。若预约未兑现，使用不早于 08:30 的备选。</p><div class="row-meta"><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=南昌西站" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-pin"/></svg>南昌西站</a><time datetime="2027-01-16T13:40:00+08:00" class="transport-note">到达 13:40（UTC+8）</time></div></div></li>
+              <li class="schedule-row anchor"><div class="time-col"><time>10:39<span>–14:33</span></time><small>UTC+8</small></div><div class="rail"></div><div class="row-content"><div class="row-title"><h4>他乘第一程：南京南 → 长沙南</h4><span class="tag him">他</span><span class="tag book">暂未开售 · 先预约</span></div><p class="row-desc">10:39 从南京南发车，14:33 到长沙南。提前把第二程车票放在同一部手机易取位置。</p><div class="row-meta"><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=长沙南站" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-pin"/></svg>长沙南站</a></div></div></li>
+              <li class="schedule-row anchor"><div class="time-col"><time>14:33<span>–15:12</span></time><small>UTC+8</small></div><div class="rail"></div><div class="row-content"><div class="row-title"><h4>长沙南站内换乘 39 分钟</h4><span class="tag him">他</span><span class="tag anchor">不出站</span></div><p class="row-desc">下车后直接跟“站内换乘”标识走快捷通道，不进商场、不出站；提前查好 15:12 列车的检票口。</p><div class="transfer-pill"><svg class="icon"><use href="#i-clock"/></svg>14:33 到达 → 15:12 发车 · 仅 39 分钟</div></div></li>
+              <li class="schedule-row anchor"><div class="time-col"><time>15:12<span>–21:33</span></time><small>UTC+8</small></div><div class="rail"></div><div class="row-content"><div class="row-title"><h4>他乘第二程：长沙南 → 昆明南</h4><span class="tag him">他</span></div><p class="row-desc">15:12 发车，21:33 抵达昆明南。全程 10 小时 54 分，晚间到站后先确认回住处的交通。</p><div class="row-meta"><a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=昆明南站" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-pin"/></svg>昆明南站</a></div></div></li>
+              <li class="schedule-row anchor"><div class="time-col"><time>21:33</time><small>UTC+8</small></div><div class="rail"></div><div class="row-content"><div class="row-title"><h4>抵达昆明南，南京行程结束</h4><span class="tag him">他</span><span class="tag anchor">终点</span></div><p class="row-desc">你已于 13:40 到南昌西；他 21:33 到昆明南。两人分别报个平安，四天三晚收官。</p></div></li>
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="todo">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-no" aria-hidden="true">04</span>
+          <h2 class="section-title">待办清单</h2>
+          <p class="section-lede">这里只做纯列表，不放勾选框或浏览器勾选状态，保证两个人打开看到的是同一份进度。每办完一项直接告诉我，我会从页面里删掉并同步更新相关卡片。</p>
+        </div>
+        <div class="paper-card todo-card">
+          <ol class="todo-list">
+            <li><div class="todo-copy"><strong>立即锁定他 1.13 的 G1554</strong><p><span class="todo-flag now">最急</span>武汉 10:56 → 南京南 13:32，优惠 ¥154；当前仅剩 3 张。</p></div></li>
+            <li><div class="todo-copy"><strong>核对你的 1.13 南昌 → 南京南车票</strong><p><span class="todo-flag now">最急</span>把到达锁定在 <strong>13:15–13:25（北京时间 UTC+8）</strong>，给 13:32 汇合留缓冲。</p></div></li>
+            <li><div class="todo-copy"><strong>确认 T1469 已进入预约 / 候补</strong><p><span class="todo-flag now">最急</span>1.16 南京南 09:49 → 南昌西 13:40；同时收藏一班不早于 08:30 发车的备选，兑现后立刻取消多余占位。</p></div></li>
+            <li><div class="todo-copy"><strong>预约他 1.16 的两程返程票</strong><p><span class="todo-flag now">最急</span>南京南 10:39 → 长沙南 14:33；长沙南 15:12 → 昆明南 21:33（均为北京时间 UTC+8）。开售即确认 39 分钟站内换乘。</p></div></li>
+            <li><div class="todo-copy"><strong>预订 13 晚与 15 晚的新街口 / 大行宫酒店</strong><p><span class="todo-flag soon">住宿</span>优先同一家；大行宫看地铁 3 号线，新街口看地铁 1 号线。确认早餐时间、行李寄存、离地铁口步行距离与免费取消期限。</p></div></li>
+            <li><div class="todo-copy"><strong>预订 14 晚汤山一品温泉酒店私汤房</strong><p><span class="todo-flag soon">住宿</span>核对 ¥468 起套餐是否含私汤大床、双早和双人露天温泉；确认晚餐、私汤使用方式、加人 / 加床与取消规则。</p></div></li>
+            <li><div class="todo-copy"><strong>预约 14 号上午老门东妆造</strong><p><span class="todo-flag soon">预约</span>锁定 09:00 能开始、服装与发型范围、拍摄是否含在内、几点必须回店；把店名、地址和电话发我后补进手册。</p></div></li>
+            <li><div class="todo-copy"><strong>预约 1.15 上午中山陵实名票</strong><p><span class="todo-flag soon">预约</span>按官方公众号放票时间抢约；约不到就改成明孝陵 + 音乐台，不再反复刷票。周五正常开放。</p></div></li>
+            <li><div class="todo-copy"><strong>预约 1.14 南京博物院雨天备选票</strong><p><span class="todo-flag prep">备案</span>周四正常开放、周一闭馆；免费但热门，先约再根据天气决定是否取消，退票规则以预约页为准。</p></div></li>
+            <li><div class="todo-copy"><strong>预约 / 购票 1.13 南京总统府</strong><p><span class="todo-flag prep">可选</span>这是体力允许才去的可选站；确认当日最晚入场时间，预订可退票，若午餐或到达拖延就直接取消。</p></div></li>
+            <li><div class="todo-copy"><strong>确认汤山 14 号晚餐</strong><p><span class="todo-flag prep">行程空档</span>提前问酒店餐厅时段或查周边营业到 20:00 后的店，入住时把晚餐定下，别等泡完再找。</p></div></li>
+            <li><div class="todo-copy"><strong>出发前检查两人手机与应用</strong><p><span class="todo-flag prep">出发前</span>都装好 12306、Google 地图，保存本页离线；查天气、带暖宝宝、雨具和舒适防滑鞋，妆造日另备浅色保暖外套。</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tips">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-no" aria-hidden="true">05</span>
+          <h2 class="section-title">实用贴士</h2>
+          <p class="section-lede">以下把真正会影响执行的冲突、闭馆日、换乘和体力点集中列出。官方政策会临时调整，出门前再以景区公众号与 12306 当日页面为最终准。</p>
+        </div>
+        <div class="tips-grid">
+          <article class="tip-card" style="--tip-c:var(--d1)">
+            <div class="tip-head"><span class="tip-icon"><svg class="icon"><use href="#i-train"/></svg></span><h3>车票与返程</h3></div>
+            <ul>
+              <li><strong>G1554 先锁票：</strong>优惠 ¥154 且只剩 3 张；订完再处理其他可选项目。</li>
+              <li><strong>T1469 是预约 / 抢票状态：</strong>兑现前一直保留不早于 08:30 的备选，避免影响共同退房。</li>
+              <li><strong>长沙南换乘 39 分钟：</strong>站内快捷通道、不取票、不出站；前序晚点立即找工作人员，别自己改走慢路线。</li>
+              <li><strong>你的去程：</strong>13:15–13:25 到南京南最稳；若只能更早到，可在站内等，不要把到达压到 13:32 之后。</li>
+            </ul>
+          </article>
+
+          <article class="tip-card" style="--tip-c:var(--d4)">
+            <div class="tip-head"><span class="tip-icon"><svg class="icon"><use href="#i-calendar"/></svg></span><h3>开闭馆与预约核对</h3></div>
+            <ul>
+              <li><strong>1.13 周三总统府：</strong>周一闭馆，周三正常开放；17:00 闭馆，行程只排到 16:45，午餐拖延就取消。</li>
+              <li><strong>1.14 周四南京博物院：</strong>周一闭馆，周四正常开放；免费实名预约，雨天热门，建议先锁。</li>
+              <li><strong>1.15 周五中山陵：</strong>周一闭馆（法定节假日除外），周五正常开放；免费但必须实名预约。</li>
+              <li>1 月 13–16 日不是法定节假日，但热门免费景点仍可能约满；所有“待预约”都以官方放票时间为准。</li>
+            </ul>
+          </article>
+
+          <article class="tip-card" style="--tip-c:var(--d2)">
+            <div class="tip-head"><span class="tip-icon"><svg class="icon"><use href="#i-walk"/></svg></span><h3>14 号妆造日别硬塞</h3></div>
+            <p><strong>原方案里最紧的一段是 13:00–16:00：</strong>书店、小西湖、1865 创意园和回店取行李全挤在一起，1865 还需要额外打车往返，实际很难完成。</p>
+            <p>手册已把默认顺序收敛为：书店 → 小西湖 → 回老门东休整 → 16:00 回店；只有放弃小西湖时才去 1865。</p>
+            <p>午餐不换装，浅色衣物避开红油汤水；冬季在室外拍 1.5 小时要备暖宝宝和可遮住服装的厚外套。</p>
+          </article>
+
+          <article class="tip-card" style="--tip-c:var(--d3)">
+            <div class="tip-head"><span class="tip-icon"><svg class="icon"><use href="#i-bag"/></svg></span><h3>15 号行李与体力</h3></div>
+            <p><strong>当天最大负担是行李：</strong>10:30 校门打卡后，要带着行李乘地铁并走钟山大半日。先在苜蓿园 / 下马坊站或游客中心找寄存；没有位置就选“明孝陵石象路 + 音乐台”，不要带着大箱子爬中山陵。</p>
+            <p>仙鹤门站到苜蓿园站叠加进站、候车约需 20 分钟以上，手册把到钟山时间放宽到 11:15；15:00 必须往地铁站走。</p>
+          </article>
+
+          <article class="tip-card" style="--tip-c:var(--teal)">
+            <div class="tip-head"><span class="tip-icon"><svg class="icon"><use href="#i-food"/></svg></span><h3>吃、穿与天气</h3></div>
+            <ul>
+              <li>1 月南京湿冷，室外体感比温度更低：暖宝宝、手套、围巾、防滑保暖鞋比厚但不防风的衣服更实用。</li>
+              <li>老门东小吃分量不大，两人分食更容易多尝几家；夫子庙只逛夜景，第一天不追项目数量。</li>
+              <li>14 号私汤夜泡前后都要补水；空腹、酒后或刚吃饱都不适合立刻长时间浸泡。</li>
+              <li>16 号早餐、退房、进站都卡得较早，前一晚把行李和证件收好，早上不临时整理。</li>
+            </ul>
+          </article>
+
+          <article class="tip-card" style="--tip-c:var(--violet)">
+            <div class="tip-head"><span class="tip-icon"><svg class="icon"><use href="#i-lock"/></svg></span><h3>离线、导航与隐私</h3></div>
+            <ul>
+              <li>本页是单个 HTML，无外部字体、脚本或图片；打开后离线也可读全部行程。点击 Google 地图与外部导航时才需要网络。</li>
+              <li>倒计时与所有时刻使用固定 <strong>UTC+08:00</strong>，设备设在其他时区也不会算错；页面按南京当前昼夜自动切换配色。</li>
+              <li>公开页不含确认号、证件号、房间号和手机号；后续补充截图时会先删去这些字段再上线。</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <div class="footer-mark" aria-hidden="true">宁</div>
+    <div>2027.01.13—01.16 · 南京双人旅行手册 · 时间基准：北京时间 UTC+8</div>
+  </footer>
+
+  <nav class="dock" aria-label="章节快捷导航">
+    <a href="#overview">总览</a>
+    <a href="#bookings">票务</a>
+    <a href="#itinerary">行程</a>
+    <a href="#todo">待办</a>
+    <a href="#tips">贴士</a>
+  </nav>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const M = {
+        station: ["南京南站", "南京南站"],
+        city: ["新街口 / 大行宫", "南京新街口地铁站"],
+        lunch: ["新街口周边", "南京新街口"],
+        palace: ["南京总统府", "南京总统府"],
+        old: ["老门东", "南京老门东"],
+        fuzi: ["夫子庙 · 秦淮河", "南京夫子庙"],
+        book: ["骏惠书屋", "南京先锋书店老门东骏惠书屋"],
+        lake: ["小西湖街区", "南京小西湖"],
+        tang: ["汤山一品温泉酒店", "南京汤山一品温泉酒店"],
+        school: ["仙鹤门校区门口", "南京玄武中等专业学校仙鹤门校区"],
+        xianhe: ["仙鹤门站", "南京仙鹤门地铁站"],
+        muxu: ["苜蓿园站", "南京苜蓿园地铁站"],
+        ming: ["明孝陵", "南京明孝陵"],
+        sun: ["中山陵", "南京中山陵"],
+        music: ["音乐台", "南京音乐台"],
+        kexiang: ["科巷", "南京科巷"],
+        nanchang: ["南昌西站", "南昌西站"],
+        changsha: ["长沙南站", "长沙南站"],
+        kunming: ["昆明南站", "昆明南站"]
+      };
+
+      const EVENTS = [
+        { start: "2027-01-13T13:32:00+08:00", end: "2027-01-13T13:45:00+08:00", title: "南京南站汇合", sub: "他乘 G1554 于 13:32 到达；你提前到站会合。", when: "1 月 13 日 周三 · 13:32–13:45 · 北京时间 UTC+8", place: M.station },
+        { start: "2027-01-13T13:45:00+08:00", end: "2027-01-13T14:25:00+08:00", title: "去市区放行李", sub: "按最终酒店选择地铁 1 号线或 3 号线，先落脚再出门。", when: "1 月 13 日 周三 · 13:45–14:25 · 北京时间 UTC+8", place: M.city },
+        { start: "2027-01-13T14:30:00+08:00", end: "2027-01-13T15:20:00+08:00", title: "午餐", sub: "酒店附近快速吃饭；超过 15:20 就取消总统府。", when: "1 月 13 日 周三 · 14:30–15:20 · 北京时间 UTC+8", place: M.lunch },
+        { start: "2027-01-13T15:30:00+08:00", end: "2027-01-13T16:45:00+08:00", title: "总统府（可选）", sub: "周三开放，行程压到 16:45；累就直接回酒店休息。", when: "1 月 13 日 周三 · 15:30–16:45 · 北京时间 UTC+8", place: M.palace },
+        { start: "2027-01-13T18:00:00+08:00", end: "2027-01-13T19:30:00+08:00", title: "老门东晚餐", sub: "小郑酥烧饼、蒋有记锅贴、陆氏梅花糕，分着吃。", when: "1 月 13 日 周三 · 18:00–19:30 · 北京时间 UTC+8", place: M.old },
+        { start: "2027-01-13T19:30:00+08:00", end: "2027-01-13T20:30:00+08:00", title: "夫子庙看秦淮河夜景", sub: "从老门东步行过去，沿河看完夜景就回程。", when: "1 月 13 日 周三 · 19:30–20:30 · 北京时间 UTC+8", place: M.fuzi },
+        { start: "2027-01-13T20:45:00+08:00", end: "2027-01-13T21:20:00+08:00", title: "回酒店，确认明日预约", sub: "再核对妆造时间、南京博物院雨天票与汤山订单。", when: "1 月 13 日 周三 · 20:45–21:20 · 北京时间 UTC+8", place: M.city },
+        { start: "2027-01-14T09:00:00+08:00", end: "2027-01-14T10:30:00+08:00", title: "老门东「留洋大小姐」妆造", sub: "确认 09:00 准时开始，问清服装、发型与回店时间。", when: "1 月 14 日 周四 · 09:00–10:30 · 北京时间 UTC+8", place: M.old },
+        { start: "2027-01-14T10:30:00+08:00", end: "2027-01-14T12:00:00+08:00", title: "老门东主巷与支巷拍照", sub: "青砖巷、灯笼、黄包车，先在妆造店附近集中拍。", when: "1 月 14 日 周四 · 10:30–12:00 · 北京时间 UTC+8", place: M.old },
+        { start: "2027-01-14T12:00:00+08:00", end: "2027-01-14T13:00:00+08:00", title: "午餐 · 不换装", sub: "选汤水少的店，注意别让红油溅到妆造服装。", when: "1 月 14 日 周四 · 12:00–13:00 · 北京时间 UTC+8", place: M.old },
+        { start: "2027-01-14T13:00:00+08:00", end: "2027-01-14T13:45:00+08:00", title: "先锋书店 · 骏惠书屋", sub: "从老门东主巷步行约 3 分钟，室内暖身与拍照。", when: "1 月 14 日 周四 · 13:00–13:45 · 北京时间 UTC+8", place: M.book },
+        { start: "2027-01-14T13:55:00+08:00", end: "2027-01-14T14:50:00+08:00", title: "小西湖街区", sub: "步行 8–10 分钟，白墙洋房；14:50 开始往回走。", when: "1 月 14 日 周四 · 13:55–14:50 · 北京时间 UTC+8", place: M.lake },
+        { start: "2027-01-14T14:50:00+08:00", end: "2027-01-14T16:00:00+08:00", title: "回老门东方向休整", sub: "默认不去 1865；咖啡、取暖、整理照片，16:00 回店。", when: "1 月 14 日 周四 · 14:50–16:00 · 北京时间 UTC+8", place: M.old },
+        { start: "2027-01-14T16:00:00+08:00", end: "2027-01-14T16:30:00+08:00", title: "回妆造店取行李、卸妆", sub: "提前 10 分钟到店，换回保暖外套并确认打车定位。", when: "1 月 14 日 周四 · 16:00–16:30 · 北京时间 UTC+8", place: M.old },
+        { start: "2027-01-14T16:30:00+08:00", end: "2027-01-14T17:10:00+08:00", title: "打车去汤山一品温泉酒店", sub: "约 40 分钟；师傅到达前把行李集中到店门口。", when: "1 月 14 日 周四 · 16:30–17:10 · 北京时间 UTC+8", place: M.tang },
+        { start: "2027-01-14T17:10:00+08:00", end: "2027-01-14T18:00:00+08:00", title: "入住、换衣，确认晚餐", sub: "问清私汤、露天温泉时段，并提前把晚餐定下。", when: "1 月 14 日 周四 · 17:10–18:00 · 北京时间 UTC+8", place: M.tang },
+        { start: "2027-01-14T18:00:00+08:00", end: "2027-01-14T20:00:00+08:00", title: "房间私汤夜泡", sub: "核心项目，风雨无阻；分段浸泡、及时补水。", when: "1 月 14 日 周四 · 18:00–20:00 · 北京时间 UTC+8", place: M.tang },
+        { start: "2027-01-14T20:00:00+08:00", end: "2027-01-14T21:00:00+08:00", title: "晚餐", sub: "酒店餐厅或周边；入住时先确认最晚点单时间。", when: "1 月 14 日 周四 · 20:00–21:00 · 北京时间 UTC+8", place: M.tang },
+        { start: "2027-01-15T09:30:00+08:00", end: "2027-01-15T10:00:00+08:00", title: "汤山酒店早餐、退房", sub: "行李随身带，10:00 准时叫车。", when: "1 月 15 日 周五 · 09:30–10:00 · 北京时间 UTC+8", place: M.tang },
+        { start: "2027-01-15T10:00:00+08:00", end: "2027-01-15T10:30:00+08:00", title: "打车：汤山 → 仙鹤门", sub: "约 25–30 分钟，直接定位学校门口。", when: "1 月 15 日 周五 · 10:00–10:30 · 北京时间 UTC+8", place: M.school },
+        { start: "2027-01-15T10:30:00+08:00", end: "2027-01-15T10:50:00+08:00", title: "仙鹤门校区门口打卡", sub: "文枢西路 99 号，只在校园外围拍 20 分钟，不进校。", when: "1 月 15 日 周五 · 10:30–10:50 · 北京时间 UTC+8", place: M.school },
+        { start: "2027-01-15T10:50:00+08:00", end: "2027-01-15T11:15:00+08:00", title: "地铁 2 号线进钟山", sub: "仙鹤门站上车，往苜蓿园 / 下马坊方向。", when: "1 月 15 日 周五 · 10:50–11:15 · 北京时间 UTC+8", place: M.xianhe },
+        { start: "2027-01-15T11:15:00+08:00", end: "2027-01-15T15:00:00+08:00", title: "钟山半日", sub: "二选一：明孝陵 + 音乐台，或中山陵 + 音乐台；中山陵需预约。", when: "1 月 15 日 周五 · 11:15–15:00 · 北京时间 UTC+8", place: M.ming },
+        { start: "2027-01-15T15:00:00+08:00", end: "2027-01-15T15:45:00+08:00", title: "地铁回新街口 / 大行宫", sub: "15:00 必须往地铁站走，回市区酒店入住。", when: "1 月 15 日 周五 · 15:00–15:45 · 北京时间 UTC+8", place: M.city },
+        { start: "2027-01-15T15:45:00+08:00", end: "2027-01-15T16:15:00+08:00", title: "市区酒店入住", sub: "放行李后休息一会儿，把次日车票和闹钟确认好。", when: "1 月 15 日 周五 · 15:45–16:15 · 北京时间 UTC+8", place: M.city },
+        { start: "2027-01-15T17:00:00+08:00", end: "2027-01-15T19:00:00+08:00", title: "科巷 / 新街口晚餐", sub: "轻松收尾，不再跨区赶景点。", when: "1 月 15 日 周五 · 17:00–19:00 · 北京时间 UTC+8", place: M.kexiang },
+        { start: "2027-01-16T07:50:00+08:00", end: "2027-01-16T08:20:00+08:00", title: "酒店早餐、共同退房", sub: "两人一起退房，08:20 从酒店出发。", when: "1 月 16 日 周六 · 07:50–08:20 · 北京时间 UTC+8", place: M.city },
+        { start: "2027-01-16T08:20:00+08:00", end: "2027-01-16T08:55:00+08:00", title: "地铁去南京南站", sub: "新街口乘 1 号线，大行宫乘 3 号线，均可直达。", when: "1 月 16 日 周六 · 08:20–08:55 · 北京时间 UTC+8", place: M.station },
+        { start: "2027-01-16T08:55:00+08:00", end: "2027-01-16T09:35:00+08:00", title: "进站安检，候车", sub: "09:00 前完成进站；看清各自检票口后再分开。", when: "1 月 16 日 周六 · 08:55–09:35 · 北京时间 UTC+8", place: M.station },
+        { start: "2027-01-16T09:49:00+08:00", end: "2027-01-16T13:40:00+08:00", title: "你乘 T1469 回南昌西", sub: "南京南 09:49 发车，13:40 到南昌西；当前仍为预约 / 抢票。", when: "1 月 16 日 周六 · 09:49–13:40 · 北京时间 UTC+8", place: M.nanchang },
+        { start: "2027-01-16T10:39:00+08:00", end: "2027-01-16T14:33:00+08:00", title: "他乘第一程去长沙南", sub: "南京南 10:39 发车，14:33 到长沙南。", when: "1 月 16 日 周六 · 10:39–14:33 · 北京时间 UTC+8", place: M.changsha },
+        { start: "2027-01-16T14:33:00+08:00", end: "2027-01-16T15:12:00+08:00", title: "他在长沙南站内换乘 39 分钟", sub: "跟“站内换乘”标识走快捷通道，不出站、不磨蹭。", when: "1 月 16 日 周六 · 14:33–15:12 · 北京时间 UTC+8", place: M.changsha },
+        { start: "2027-01-16T15:12:00+08:00", end: "2027-01-16T21:33:00+08:00", title: "他乘第二程去昆明南", sub: "长沙南 15:12 发车，21:33 到昆明南。", when: "1 月 16 日 周六 · 15:12–21:33 · 北京时间 UTC+8", place: M.kunming },
+        { start: "2027-01-16T21:33:00+08:00", end: "2027-01-16T21:34:00+08:00", title: "抵达昆明南，行程收官", sub: "你已于 13:40 到南昌西；四天三晚正式结束。", when: "1 月 16 日 周六 · 21:33 · 北京时间 UTC+8", place: M.kunming }
+      ].map(e => ({ ...e, startMs: Date.parse(e.start), endMs: Date.parse(e.end) }));
+
+      const ROUTES = {
+        1: { origin: "南京南站", destination: "南京新街口地铁站", waypoints: ["南京新街口地铁站", "南京总统府", "南京老门东", "南京夫子庙"], mode: "transit" },
+        2: { origin: "南京老门东", destination: "南京汤山一品温泉酒店", waypoints: ["南京先锋书店老门东骏惠书屋", "南京小西湖", "南京老门东"], mode: "driving" },
+        3: { origin: "南京汤山一品温泉酒店", destination: "南京新街口地铁站", waypoints: ["南京玄武中等专业学校仙鹤门校区", "南京苜蓿园地铁站", "南京音乐台"], mode: "transit" },
+        4: { origin: "南京新街口地铁站", destination: "南京南站", waypoints: [], mode: "transit" }
+      };
+
+      const mapSearch = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+      const mapRoute = r => {
+        const p = new URLSearchParams({ api: "1", origin: r.origin, destination: r.destination, travelmode: r.mode });
+        if (r.waypoints.length) p.set("waypoints", r.waypoints.join("|"));
+        return "https://www.google.com/maps/dir/?" + p.toString();
+      };
+      const mapSimple = r => {
+        const p = new URLSearchParams({ api: "1", origin: r.origin, destination: r.destination, travelmode: r.mode });
+        return "https://www.google.com/maps/dir/?" + p.toString();
+      };
+
+      Object.entries(ROUTES).forEach(([day, route]) => {
+        const routeLink = document.querySelector(`[data-route-link="${day}"]`);
+        const mapLink = document.querySelector(`[data-map-link="${day}"]`);
+        if (routeLink) routeLink.href = mapRoute(route);
+        if (mapLink) mapLink.href = mapSimple(route);
+      });
+
+      const pad = n => String(n).padStart(2, "0");
+      const els = {
+        days: document.getElementById("cdDays"), hours: document.getElementById("cdHours"),
+        minutes: document.getElementById("cdMinutes"), seconds: document.getElementById("cdSeconds"),
+        kicker: document.getElementById("focusKicker"), title: document.getElementById("focusTitle"),
+        sub: document.getElementById("focusSub"), when: document.getElementById("focusWhen"),
+        place: document.getElementById("focusPlace"), note: document.getElementById("countNote"),
+        announce: document.getElementById("focusAnnounce"), topClock: document.getElementById("njClockTop"),
+        fullClock: document.getElementById("njClockFull"), themeLabel: document.getElementById("themeLabel"),
+        themeNow: document.getElementById("themeNow"), themeColor: document.getElementById("themeColor")
+      };
+      let currentEventKey = "";
+      let currentTheme = "";
+
+      function getNanjingParts(now) {
+        const parts = new Intl.DateTimeFormat("zh-CN", {
+          timeZone: "Asia/Shanghai", month: "numeric", day: "numeric", weekday: "short",
+          hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"
+        }).formatToParts(now).reduce((acc, p) => { if (p.type !== "literal") acc[p.type] = p.value; return acc; }, {});
+        return { ...parts, hourNum: Number(parts.hour) };
+      }
+
+      function setClock(now) {
+        const p = getNanjingParts(now);
+        const short = `${pad(p.hour)}:${pad(p.minute)}:${pad(p.second)}`;
+        els.topClock.textContent = short;
+        els.fullClock.textContent = `${p.month} 月 ${p.day} 日 ${p.weekday} ${short}`;
+        const isDay = p.hourNum >= 6 && p.hourNum < 18;
+        const nextTheme = isDay ? "day" : "night";
+        if (nextTheme !== currentTheme) {
+          currentTheme = nextTheme;
+          document.documentElement.dataset.theme = nextTheme;
+          els.themeLabel.textContent = isDay ? "☀ 白天模式" : "☾ 夜间模式";
+          els.themeNow.textContent = isDay ? "南京正值白天 · 06:00–18:00 自动配色（UTC+8）" : "南京正值夜晚 · 18:00–次日 06:00 自动配色（UTC+8）";
+          els.themeColor.setAttribute("content", isDay ? "#f2eadb" : "#0c1725");
+        }
+      }
+
+      function setFocus(now) {
+        const next = EVENTS.find(e => e.startMs > now.getTime());
+        if (!next) {
+          els.kicker.textContent = "行程状态";
+          els.title.textContent = "四天三晚，圆满收官";
+          els.sub.textContent = "2027.01.13—01.16 的南京行程已经结束。";
+          els.when.textContent = "全部时间均为北京时间 UTC+8";
+          els.place.href = mapSearch("南京南站");
+          els.place.querySelector("span").textContent = "南京南站";
+          els.note.textContent = "旅程已结束，不再继续倒计时。";
+          [els.days, els.hours, els.minutes, els.seconds].forEach(el => el.textContent = "00");
+          if (currentEventKey !== "ended") {
+            currentEventKey = "ended";
+            els.announce.textContent = "南京行程已结束";
+          }
+          return;
+        }
+        const key = next.start + next.title;
+        if (key !== currentEventKey) {
+          currentEventKey = key;
+          els.kicker.textContent = "下一项行程";
+          els.title.textContent = next.title;
+          els.sub.textContent = next.sub;
+          els.when.textContent = next.when;
+          els.place.href = mapSearch(next.place[1]);
+          els.place.querySelector("span").textContent = next.place[0];
+          els.note.textContent = "倒计时固定指向 2027 年南京时间（UTC+08:00），不受当前设备时区影响。";
+          els.announce.textContent = `下一项：${next.title}，${next.when}`;
+        }
+        const diff = Math.max(0, next.startMs - now.getTime());
+        const totalSeconds = Math.floor(diff / 1000);
+        const d = Math.floor(totalSeconds / 86400);
+        const h = Math.floor((totalSeconds % 86400) / 3600);
+        const m = Math.floor((totalSeconds % 3600) / 60);
+        const s = totalSeconds % 60;
+        els.days.textContent = pad(d);
+        els.hours.textContent = pad(h);
+        els.minutes.textContent = pad(m);
+        els.seconds.textContent = pad(s);
+      }
+
+      function tick() {
+        const now = new Date();
+        setClock(now);
+        setFocus(now);
+      }
+      tick();
+      setInterval(tick, 1000);
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); });
+
+      const routeSvg = document.getElementById("overviewMap");
+      document.querySelectorAll(".legend-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const focus = btn.dataset.focus;
+          routeSvg.dataset.focus = focus;
+          document.querySelectorAll(".legend-btn").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
